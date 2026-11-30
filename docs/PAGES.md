@@ -8,3 +8,6 @@
 - Blog
 - À propos
 - Contact
+- Evenements
+- SAV
+- Demander une démo
