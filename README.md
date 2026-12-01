@@ -1,46 +1,50 @@
-# Astro Starter Kit: Basics
+# MEDTCO Maroc
 
-```sh
-npm create astro@latest -- --template basics
-```
+Site vitrine et annuaire médical **MEDTCO (Medical Trading Company)** construit avec **Astro** (`output: "static"`).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Structure du projet
 
 ```text
 /
+├── docs/
+│   ├── BRAND.md             # Palette de couleurs, typographies et tokens CSS
+│   └── PAGES.md             # Liste des routes et description des pages
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+│   └── images/              # Visuels produits, logo et médecins
+├── src/
+│   ├── components/
+│   │   ├── about/           # Sections À propos (Citation, Valeurs, Parcours)
+│   │   ├── blog/            # Cartes et article à la une
+│   │   ├── city/            # Annuaire filtrable, fiche médecin, carte, FAQ ville
+│   │   ├── events/          # Événements à venir et passés
+│   │   ├── home/            # Sections de la page d'accueil
+│   │   ├── layout/          # TopBar, Header (desktop + menu mobile), Footer
+│   │   ├── range/           # Sections gamme IgniteRF (Patient / Médecin)
+│   │   ├── sav/             # Carte contact SAV et demande d'intervention
+│   │   ├── tables/          # Fiches Naggura Nuuna, comparatif, devis
+│   │   └── ui/              # Composants UI réutilisables (Button, Tag, LeadForm, etc.)
+│   ├── data/                # Données typées TypeScript (site, ignite, posts, tables)
+│   ├── layouts/             # BaseLayout.astro
+│   ├── pages/               # Routes Astro (statiques et dynamiques)
+│   └── styles/
+│       └── global.css       # Feuille de style globale et design tokens
+├── astro.config.mjs
+├── package.json
+└── tsconfig.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commandes
 
-## 🧞 Commands
+| Commande | Action |
+| :--- | :--- |
+| `npm install` | Installe les dépendances |
+| `npm run dev` | Démarre le serveur local sur `http://localhost:4321` |
+| `npx astro dev --background` | Démarre le serveur de dev en arrière-plan (`status`, `logs`, `stop`) |
+| `npm run check` | Vérifie les types TypeScript et les templates Astro (`astro check`) |
+| `npm run build` | Génère le site statique dans `./dist/` |
+| `npm run preview` | Prévisualise le build de production localement |
 
-All commands are run from the root of the project, from a terminal:
+## Documentation interne
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [Charte graphique & tokens (`docs/BRAND.md`)](docs/BRAND.md)
+- [Architecture des pages (`docs/PAGES.md`)](docs/PAGES.md)
