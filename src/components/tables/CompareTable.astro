@@ -1,0 +1,10 @@
+---
+import Section from '../ui/Section.astro';
+import { compare } from '../../data/tables';
+---
+<Section soft>
+  <h2 style="margin-bottom:28px">Quelle table choisir ?</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Critère</th><th style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--navy)">Nuuna S3 Pro +<br /><small style="font-weight:400;color:var(--muted)">Table de massage & spa</small></th><th style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--navy)">Nuuna B4 Pro<br /><small style="font-weight:400;color:var(--muted)">Table d’examen médical</small></th></tr></thead>
+    <tbody>{compare.map(([c, a, b]) => <tr><th scope="row">{c}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
+  <p class="muted sm" style="margin-top:14px">Source : fiches techniques Naggura (03/2026).</p>
+</Section>

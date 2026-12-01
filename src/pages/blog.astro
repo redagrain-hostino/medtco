@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import FeaturedPost from '../components/blog/FeaturedPost.astro';
+import PostCard from '../components/blog/PostCard.astro';
+import NewsletterBanner from '../components/ui/NewsletterBanner.astro';
+import { categories, posts } from '../data/posts';
+---
+
+<BaseLayout
+	title="Actualités & conseils"
+	description="Technologies, conseils pour les patients et actualités de MEDTCO au Maroc."
+>
+	<PageHero
+		crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Blog' }]}
+		eyebrow="Blog"
+		title="Actualités & conseils"
+		intro="Technologies, conseils pour les patients et actualités de MEDTCO au Maroc."
+	>
+		<div id="blog-chips" class="chips" style="margin-top:28px">
+			{
+				categories.map((c, i) => (
+					<button type="button" class={`chip${i === 0 ? ' on' : ''}`} data-category={c}>
+						{c}
+					</button>
+				))
+			}
+		</div>
+	</PageHero>
+
+	<section style="padding:0 0 72px">
+		<div class="container">
+			<div id="blog-featured" data-category="Actualités">
+				<FeaturedPost />
+			</div>
+			<div id="blog-posts" class="grid g3" style="margin-top:20px">
+				{
+					posts.map((p) => (
+						<div data-category={p.category}>
+							<PostCard post={p} />
+						</div>
+					))
+				}
+			</div>
+			<div id="blog-empty" class="empty-state" style="margin-top:20px" hidden>
+				Aucun article dans cette catégorie pour le moment.
+			</div>
+		</div>
+	</section>
+
+	<Section>
+		<NewsletterBanner
+			title="La lettre MEDTCO"
+			text="Nouveaux articles, technologies et événements, une fois par mois."
+			cta="S’abonner"
+		/>
+	</Section>
+</BaseLayout>
+
+<script>
+	const chips = document.querySelectorAll<HTMLButtonElement>('#blog-chips .chip');
+	const featuredEl = document.getElementById('blog-featured');
+	const postItems = document.querySelectorAll<HTMLElement>('#blog-posts > [data-category]');
+	const emptyEl = document.getElementById('blog-empty');
+
+	chips.forEach((chip) => {
+		chip.addEventListener('click', () => {
+			const category = chip.dataset.category ?? 'Tous';
+			chips.forEach((c) => c.classList.toggle('on', c === chip));
+
+			let visible = 0;
+			if (featuredEl) {
+				const showFeatured = category === 'Tous' || featuredEl.dataset.category === category;
+				featuredEl.hidden = !showFeatured;
+				if (showFeatured) visible += 1;
+			}
+
+			postItems.forEach((item) => {
+				const show = category === 'Tous' || item.dataset.category === category;
+				item.hidden = !show;
+				if (show) visible += 1;
+			});
+
+			if (emptyEl) {
+				emptyEl.hidden = visible > 0;
+			}
+		});
+	});
+</script>

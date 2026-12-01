@@ -1,0 +1,22 @@
+---
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import { contact } from '../../data/site';
+const perks = [
+  { icon: 'cap', title: 'Formation clinique', text: 'Prise en main, protocoles et accompagnement des premiers cas.' },
+  { icon: 'shield', title: 'Service après-vente', text: 'Maintenance et consommables suivis par l’équipe MEDTCO.' },
+  { icon: 'eye', title: 'Visibilité en ligne', text: 'Profil médecin sur les pages Casablanca, Marrakech et technologies.' },
+  { icon: 'calendar', title: 'Demandes de consultation', text: 'Appels et messages WhatsApp envoyés directement à votre cabinet.' },
+];
+---
+<Section teal>
+  <div class="split split--top" style="grid-template-columns:1fr 1.1fr;gap:72px;padding-block:16px">
+    <div><Tag dark>Espace médecins</Tag><h2 style="color:#fff;font-weight:300;font-size:2.6rem;margin-top:18px">Équipez votre cabinet. Nous vous aidons à le faire savoir.</h2>
+      <p style="opacity:.92;max-width:46ch">Chaque médecin équipé par MEDTCO dispose d’un profil sur medtco.ma, référencé sur les recherches « chirurgie esthétique » de sa ville.</p>
+      <div class="btn-row" style="margin-top:28px"><Button variant="white" href="/gammes/ignite-rf#demo">Demander une démonstration</Button><Button variant="ghost" href={`tel:${contact.phone}`}><Icon name="phone" /> {contact.phone}</Button></div></div>
+    <div class="grid g2" style="gap:14px">{perks.map((p) => (
+      <article style="background:#00000024;border:1px solid #ffffff40;border-radius:20px;padding:24px;color:#fff"><Icon name={p.icon} size="22px" /><h3 style="color:#fff;font-size:1.2rem;margin:16px 0 8px">{p.title}</h3><p style="margin:0;font-size:14px;opacity:.92">{p.text}</p></article>))}</div>
+  </div>
+</Section>

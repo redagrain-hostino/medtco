@@ -1,0 +1,16 @@
+---
+import Section from '../ui/Section.astro';
+import LeadForm from '../ui/LeadForm.astro';
+import Icon from '../ui/Icon.astro';
+---
+<Section id="intervention">
+  <div class="split split--top" style="grid-template-columns:1fr 1.3fr;gap:72px">
+    <div><h2 style="max-width:9ch">Demande d’intervention</h2><p class="muted" style="max-width:36ch">Décrivez votre besoin : un ingénieur MEDTCO vous rappelle pour planifier l’intervention.</p>
+      <ul class="checklist" style="margin-top:22px">{['Panne ou dysfonctionnement', 'Maintenance préventive', 'Formation complémentaire', 'Consommables et pièces'].map((i) => <li><Icon name="check" /> {i}</li>)}</ul></div>
+    <div class="formcard"><LeadForm submit="Envoyer la demande" fields={[
+      { name: 'nom', label: 'Nom et cabinet / clinique', placeholder: 'Dr … · Clinique …' }, { name: 'ville', label: 'Ville', type: 'select', options: ['Marrakech', 'Casablanca', 'Autre'] },
+      { name: 'equipement', label: 'Équipement', type: 'select', options: ['IgniteRF', 'Table Nuuna', 'Autre'] }, { name: 'serie', label: 'Numéro de série', placeholder: 'Sur l’étiquette de l’appareil' },
+      { name: 'type', label: 'Type de demande', type: 'select', options: ['Panne', 'Maintenance', 'Formation', 'Consommables et pièces'] }, { name: 'tel', label: 'Téléphone / WhatsApp', type: 'tel', placeholder: '+212 6 …' },
+      { name: 'description', label: 'Description', type: 'textarea' }, { name: 'urgent', label: 'Appareil à l’arrêt — demande urgente', type: 'checkbox' } ]} /></div>
+  </div>
+</Section>

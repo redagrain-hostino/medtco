@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import CitySwitcher from '../../components/city/CitySwitcher.astro';
+import DoctorFinder from '../../components/city/DoctorFinder.astro';
+import TreatmentsGrid from '../../components/city/TreatmentsGrid.astro';
+import CityGuide from '../../components/city/CityGuide.astro';
+import CityFaq from '../../components/city/CityFaq.astro';
+import OtherCities from '../../components/city/OtherCities.astro';
+import { cities, doctors } from '../../data/site';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { ville: city.slug }, props: { city } }));
+}
+const { city } = Astro.props;
+const list = doctors.filter((d) => d.city === city.slug);
+---
+<BaseLayout title={`Chirurgie & médecine esthétique à ${city.name}`} description={city.intro}>
+  <PageHero soft asideEnd crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Villes', href: '/villes/marrakech' }, { label: city.name }]} title={`Chirurgie & médecine esthétique à ${city.name}`} intro={city.intro}>
+    <CitySwitcher slot="before" current={city.slug} />
+    <div slot="aside" style="display:flex;gap:28px;align-items:center;padding-bottom:6px">
+      <div><strong style="font:400 2.4rem Jost;color:var(--teal)">{list.length}</strong><br /><span class="muted sm">médecins listés</span></div>
+      <div style="border-left:1px solid var(--line);padding-left:28px"><strong style="font:400 1.9rem Jost;color:var(--teal)">{city.arabic}</strong><br /><span class="muted sm">{city.region}</span></div>
+    </div>
+  </PageHero>
+  <DoctorFinder city={city} doctors={list} />
+  <TreatmentsGrid city={city.name} />
+  <CityGuide city={city.name} />
+  <CityFaq city={city.name} />
+  <OtherCities current={city} />
+</BaseLayout>

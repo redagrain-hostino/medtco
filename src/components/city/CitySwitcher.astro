@@ -1,0 +1,8 @@
+---
+import { cities } from '../../data/site';
+interface Props { current: string }
+const { current } = Astro.props;
+---
+<div class="seg" role="group" aria-label="Choisir la ville">
+  {cities.map((c) => <a href={`/villes/${c.slug}`} class={c.slug === current ? 'on' : ''} aria-current={c.slug === current ? 'page' : undefined}>{c.name}</a>)}
+</div>

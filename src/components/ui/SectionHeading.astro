@@ -1,0 +1,11 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; tone?: 'blue' | 'teal' }
+const { eyebrow, title, intro, tone = 'blue' } = Astro.props;
+---
+<div class="section-head">
+  <div style="max-width:700px">
+    {eyebrow && <p class={`eyebrow${tone === 'teal' ? ' eyebrow--teal' : ''}`}>{eyebrow}</p>}
+    <h2>{title}</h2>
+  </div>
+  {intro ? <p>{intro}</p> : <div><slot /></div>}
+</div>

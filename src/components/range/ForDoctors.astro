@@ -1,0 +1,17 @@
+---
+import Section from '../ui/Section.astro';
+import StepsGrid from '../ui/StepsGrid.astro';
+import { doctorBenefits, handpieces } from '../../data/ignite';
+---
+<div data-audience="medecin" hidden>
+  <Section>
+    <p class="eyebrow">Pour les médecins</p><h2 style="margin-bottom:36px">Pourquoi IgniteRF dans votre cabinet</h2>
+    <StepsGrid numbered={false} cols={4} items={doctorBenefits} />
+  </Section>
+  <Section soft>
+    <h2 style="margin-bottom:28px">Caractéristiques des pièces à main</h2>
+    <div class="tblwrap"><table class="tbl"><thead><tr>{handpieces.head.map((h) => <th>{h}</th>)}</tr></thead>
+      <tbody>{handpieces.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody></table></div>
+    <p class="muted sm" style="margin-top:14px">Source : documentation constructeur InMode. Fiche technique complète sur demande.</p>
+  </Section>
+</div>

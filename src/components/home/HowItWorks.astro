@@ -1,0 +1,12 @@
+---
+import Section from '../ui/Section.astro';
+import StepsGrid from '../ui/StepsGrid.astro';
+---
+<Section>
+  <h2 style="margin-bottom:36px">Comment ça marche</h2>
+  <StepsGrid items={[
+    { title: 'Choisissez la zone à traiter', text: 'Visage, corps ou peau : découvrez les technologies adaptées et ce qu’elles permettent.' },
+    { title: 'Trouvez un médecin équipé', text: 'Filtrez par ville, quartier et technologie parmi nos médecins partenaires.' },
+    { title: 'Prenez rendez-vous', text: 'Appel, WhatsApp ou formulaire : vous échangez directement avec le cabinet.' },
+  ]} />
+</Section>

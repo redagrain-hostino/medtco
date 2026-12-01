@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; tone?: 'navy' | 'teal' | 'blue' | 'white' }
+const { href, tone = 'navy' } = Astro.props;
+---
+<a href={href} class={`arrow-link${tone === 'navy' ? '' : ` arrow-link--${tone}`}`}><slot /> <Icon name="arrow" /></a>

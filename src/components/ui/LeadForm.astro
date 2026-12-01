@@ -1,0 +1,90 @@
+---
+// Formulaire générique : demo, devis, SAV, newsletter... Les champs viennent en props.
+export interface Field {
+	name: string;
+	label: string;
+	type?: 'text' | 'email' | 'tel' | 'select' | 'textarea' | 'checkbox' | 'checkgroup';
+	options?: string[];
+	placeholder?: string;
+	full?: boolean;
+	required?: boolean;
+}
+
+interface Props {
+	fields: Field[];
+	submit: string;
+	action?: string;
+}
+
+const { fields, submit, action = '#' } = Astro.props;
+---
+
+<form class="form" method="post" action={action}>
+	{
+		fields.map((f) => (
+			<div class={f.full || ['textarea', 'checkbox', 'checkgroup'].includes(f.type ?? '') ? 'full' : ''}>
+				{f.type === 'checkbox' ? (
+					<label class="check">
+						<input type="checkbox" name={f.name} /> {f.label}
+					</label>
+				) : f.type === 'checkgroup' ? (
+					<>
+						<span class="lbl" style="font-weight:600;font-size:12.5px;color:var(--navy);display:block;margin-bottom:8px">
+							{f.label}
+						</span>
+						<div class="checks">
+							{f.options?.map((o) => (
+								<label class="check">
+									<input type="checkbox" name={f.name} value={o} /> {o}
+								</label>
+							))}
+						</div>
+					</>
+				) : (
+					<>
+						<label class="lbl" for={f.name}>
+							{f.label}
+						</label>
+						{f.type === 'select' ? (
+							<select id={f.name} name={f.name}>
+								{f.options?.map((o) => <option>{o}</option>)}
+							</select>
+						) : f.type === 'textarea' ? (
+							<textarea
+								id={f.name}
+								name={f.name}
+								placeholder={f.placeholder}
+								required={f.required}
+							/>
+						) : (
+							<input
+								id={f.name}
+								name={f.name}
+								type={f.type ?? 'text'}
+								placeholder={f.placeholder}
+								required={f.required}
+							/>
+						)}
+					</>
+				)}
+			</div>
+		))
+	}
+	<div class="full">
+		<button class="btn" type="submit">{submit}</button>
+		<p class="form-status" role="status" aria-live="polite"></p>
+	</div>
+</form>
+
+<script>
+	document.querySelectorAll<HTMLFormElement>('.form').forEach((form) => {
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const status = form.querySelector<HTMLElement>('.form-status');
+			if (status) {
+				status.textContent = '✓ Votre demande a bien été enregistrée (simulation locale).';
+			}
+			form.reset();
+		});
+	});
+</script>

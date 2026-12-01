@@ -1,0 +1,21 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ArrowLink from '../ui/ArrowLink.astro';
+import Tag from '../ui/Tag.astro';
+---
+<Section soft>
+  <SectionHeading eyebrow="Nos gammes" title="Des équipements de référence, choisis avec exigence"><a class="link" href="/gammes/ignite-rf">Toutes les gammes</a></SectionHeading>
+  <div class="grid" style="grid-template-columns:1.45fr 1fr;gap:24px">
+    <article class="card" style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:36px">
+      <div class="imgbox" style="width:190px;height:310px"><img src="/images/ignite-hero.png" alt="IgniteRF" style="object-fit:cover;object-position:center" /></div>
+      <div><Tag>Disponible</Tag><h3 style="font-size:1.8rem;margin-top:12px">IgniteRF <small style="font:400 1rem Inter;color:var(--muted)">by InMode</small></h3>
+        <p class="muted">Plateforme mini-invasive de contraction des tissus mous par radiofréquence bipolaire : visage, corps et qualité de peau, sur un seul appareil.</p>
+        <div class="tags" style="margin-bottom:18px">{['FaceTite', 'AccuTite', 'BodyTite', 'QuantumRF', 'Morpheus8'].map((t) => <Tag>{t}</Tag>)}</div>
+        <ArrowLink href="/gammes/ignite-rf" tone="blue">Découvrir la gamme</ArrowLink></div>
+    </article>
+    <article class="card" style="padding:0;overflow:hidden"><div class="imgbox imgbox--cream" style="border-radius:0;height:200px"><img src="/images/b4.png" alt="Table Nuuna B4 Pro" style="object-fit:contain" /></div>
+      <div style="padding:28px"><Tag>Nouveau</Tag><h3 style="font-size:1.5rem;margin-top:12px">Tables & fauteuils <small style="font:400 1rem Inter;color:var(--muted)">Naggura Nuuna</small></h3>
+        <p class="muted">Tables de massage pour spas et instituts, tables d’examen pour médecins — options gynécologie et greffe de cheveux.</p><ArrowLink href="/gammes/tables-fauteuils" tone="blue">Découvrir la gamme</ArrowLink></div></article>
+  </div>
+</Section>

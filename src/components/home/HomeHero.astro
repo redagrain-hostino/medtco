@@ -1,0 +1,92 @@
+---
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import { cities, doctors } from '../../data/site';
+---
+
+<section class="hero" style="padding:72px 0 88px">
+	<div class="container split" style="grid-template-columns:1.1fr 1fr;align-items:center">
+		<div>
+			<Tag dot>Médecine & chirurgie esthétique au Maroc</Tag>
+			<h1 style="margin-top:22px;max-width:12ch">
+				Les technologies esthétiques de référence, chez des médecins près de chez vous.
+			</h1>
+			<p class="lead" style="max-width:48ch">
+				MEDTCO importe au Maroc des plateformes de dernière génération — à commencer par IgniteRF —
+				et vous oriente vers les médecins qui les utilisent à Casablanca, Marrakech et partout au
+				Royaume.
+			</p>
+			<form
+				id="home-search-form"
+				class="card"
+				action="/villes/marrakech"
+				style="margin:28px 0 22px;padding:14px 18px;border-radius:26px;box-shadow:var(--shadow);max-width:560px"
+			>
+				<div style="display:grid;grid-template-columns:1fr 1fr">
+					<label style="padding:6px 14px 10px 8px;border-right:1px solid var(--line);display:block">
+						<span class="eyebrow" style="color:var(--muted);display:block;margin:0">Ville</span>
+						<select
+							name="ville"
+							style="border:0;font:500 15px Inter;color:var(--navy);background:transparent;width:100%;padding:4px 0"
+						>
+							{cities.map((c) => <option value={c.slug}>{c.name}</option>)}
+						</select>
+					</label>
+					<label style="padding:6px 8px 10px 22px;display:block">
+						<span class="eyebrow" style="color:var(--muted);display:block;margin:0">
+							Zone à traiter
+						</span>
+						<select
+							name="zone"
+							style="border:0;font:500 15px Inter;color:var(--navy);background:transparent;width:100%;padding:4px 0"
+						>
+							<option value="Visage & cou">Visage & cou</option>
+							<option value="Corps">Corps</option>
+							<option value="Peau & texture">Peau & texture</option>
+						</select>
+					</label>
+				</div>
+				<button class="btn" type="submit" style="margin-top:4px;border-radius:16px;padding:14px 26px">
+					<Icon name="search" /> Voir les médecins
+				</button>
+			</form>
+			<div class="chips">
+				<span class="muted sm" style="font-size:13.5px">Recherches fréquentes :</span>
+				<a class="chip" href="/villes/marrakech">Chirurgie esthétique Marrakech</a>
+				<a class="chip" href="/villes/casablanca">Chirurgie esthétique Casablanca</a>
+				<a class="chip" href="/gammes/ignite-rf">Morpheus8</a>
+			</div>
+		</div>
+		<div style="position:relative">
+			<div class="imgbox" style="aspect-ratio:557/684">
+				<img src="/images/ignite-hero.png" alt="Plateforme IgniteRF by InMode" style="object-fit:cover" />
+			</div>
+			<span
+				class="btn"
+				style="position:absolute;top:18px;right:-10px;border-radius:999px;background:linear-gradient(90deg,var(--teal-l),var(--teal-d));box-shadow:var(--shadow);cursor:default"
+			>
+				<Icon name="pin" /> {doctors.length} médecins équipés au Maroc
+			</span>
+			<div
+				class="card"
+				style="position:absolute;left:14px;bottom:14px;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow)"
+			>
+				<p class="eyebrow" style="color:var(--muted);margin:0">Gamme phare</p>
+				<strong style="font:400 1.15rem Jost;color:var(--navy)">IgniteRF by InMode</strong><br />
+				<span class="muted sm">Visage, corps et peau · de 0,5 à 60 mm</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const form = document.getElementById('home-search-form') as HTMLFormElement | null;
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const data = new FormData(form);
+		const ville = String(data.get('ville') ?? 'casablanca');
+		const zone = String(data.get('zone') ?? '');
+		const target = zone ? `/villes/${ville}?zone=${encodeURIComponent(zone)}` : `/villes/${ville}`;
+		window.location.href = target;
+	});
+</script>

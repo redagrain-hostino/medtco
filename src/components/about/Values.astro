@@ -1,0 +1,14 @@
+---
+import Section from '../ui/Section.astro';
+const values = [
+  ['Intégrité', 'Des conseils honnêtes et des engagements tenus, de la démonstration au suivi.'],
+  ['Écoute', 'Comprendre votre pratique et vos patients avant de proposer une technologie.'],
+  ['Service personnalisé', 'Une équipe réactive et disponible pour répondre à vos besoins à tout moment.'],
+];
+---
+<Section>
+  <div class="split split--top" style="grid-template-columns:1fr 1.3fr;gap:72px">
+    <div><p class="eyebrow">Nos valeurs</p><h2 style="max-width:14ch">L’excellence technique, avec une approche humaine</h2><p class="muted" style="max-width:36ch">Comprendre les besoins spécifiques de chaque client, pour proposer des solutions sur mesure qui dépassent les attentes.</p></div>
+    <dl style="margin:0;border-bottom:1px solid var(--line)">{values.map(([t, d]) => <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:20px;border-top:1px solid var(--line);padding:26px 0"><dt style="font:400 1.3rem Jost;color:var(--navy)">{t}</dt><dd style="margin:0;color:var(--muted)">{d}</dd></div>)}</dl>
+  </div>
+</Section>

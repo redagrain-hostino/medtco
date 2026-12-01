@@ -1,0 +1,67 @@
+---
+import PageHero from '../ui/PageHero.astro';
+import StatList from '../ui/StatList.astro';
+---
+
+<PageHero
+	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Gammes' }, { label: 'IgniteRF' }]}
+	eyebrow="Gamme · by InMode"
+	title="IgniteRF"
+	subtitle="La plateforme complète et mini-invasive de contraction des tissus mous — visage, corps et peau."
+>
+	<p class="muted" style="max-width:46ch;font-size:1.02rem">
+		IgniteRF réunit plusieurs technologies de radiofréquence bipolaire sur un seul appareil, pour
+		traiter de la surface de la peau jusqu’aux tissus profonds.
+	</p>
+	<div class="seg seg--grey" role="tablist" aria-label="Choisir votre profil" style="margin:8px 0 0">
+		<button class="on" data-profile="patient" type="button" role="tab" aria-selected="true">
+			Je suis patient(e)
+		</button>
+		<button data-profile="medecin" type="button" role="tab" aria-selected="false">
+			Je suis médecin
+		</button>
+	</div>
+	<StatList
+		items={[
+			{ value: '0,5 – 60 mm', label: 'profondeurs de traitement' },
+			{ value: 'RF bipolaire', label: 'énergie ciblée sur la zone traitée' },
+			{ value: 'Temps réel', label: 'contrôle température & impédance' },
+		]}
+	/>
+	<div slot="aside" class="imgbox" style="aspect-ratio:557/684">
+		<img src="/images/ignite-hero.png" alt="Plateforme IgniteRF by InMode" />
+	</div>
+</PageHero>
+
+<script>
+	const tabs = document.querySelectorAll<HTMLButtonElement>('[data-profile]');
+	const doctorHashes = ['#demo', '#publications'];
+
+	const apply = (p: string) => {
+		tabs.forEach((t) => {
+			const on = t.dataset.profile === p;
+			t.classList.toggle('on', on);
+			t.setAttribute('aria-selected', String(on));
+		});
+		document
+			.querySelectorAll<HTMLElement>('[data-audience]')
+			.forEach((el) => (el.hidden = el.dataset.audience !== p));
+	};
+
+	const syncFromHash = () => {
+		if (doctorHashes.includes(location.hash)) {
+			apply('medecin');
+			document.getElementById(location.hash.slice(1))?.scrollIntoView();
+		}
+	};
+
+	tabs.forEach((t) => t.addEventListener('click', () => apply(t.dataset.profile!)));
+	window.addEventListener('hashchange', syncFromHash);
+
+	const q = new URLSearchParams(location.search).get('profil');
+	const isDoctor = q === 'medecin' || doctorHashes.includes(location.hash);
+	apply(isDoctor ? 'medecin' : 'patient');
+	if (doctorHashes.includes(location.hash)) {
+		document.getElementById(location.hash.slice(1))?.scrollIntoView();
+	}
+</script>

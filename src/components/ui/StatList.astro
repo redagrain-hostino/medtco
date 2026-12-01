@@ -1,0 +1,5 @@
+---
+interface Props { items: { value: string; label: string }[]; plain?: boolean }
+const { items, plain = false } = Astro.props;
+---
+<div class={`stats${plain ? ' stats--plain' : ''}`}>{items.map((s) => <div><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>

@@ -1,0 +1,18 @@
+---
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+const events = [
+  { type: 'Expert to Expert', title: 'Expert to Expert — Morpheus8', where: '[Lieu], Casablanca · [Horaire]', text: 'Échanges de pratiques et démonstrations entre médecins utilisateurs.' },
+  { type: 'Masterclass', title: '[Masterclass IgniteRF]', where: '[Lieu], Marrakech · [Horaire]', text: '[Programme à venir]' },
+];
+---
+<Section><h2 style="font-size:1.8rem;margin-bottom:28px">À venir au Maroc</h2>
+  <div class="grid g2" style="gap:24px">{events.map((e) => (
+    <article class="card" style="display:grid;grid-template-columns:auto 1fr;gap:24px;padding:24px">
+      <div class="card card--teal" style="width:82px;height:90px;padding:0;border-radius:18px;display:grid;place-items:center;text-align:center;font:500 1.1rem/1.2 Inter">[JJ]<br /><span style="font-size:.8rem">[MOIS]</span></div>
+      <div><Tag>{e.type}</Tag><h3 style="font-size:1.5rem;margin:12px 0 8px">{e.title}</h3><p class="muted" style="margin:0 0 10px;font-size:13.5px;display:flex;gap:8px;align-items:center"><Icon name="pin" /> {e.where}</p><p class="muted" style="font-size:14px">{e.text}</p>
+        <div class="btn-row"><Button href="#invitations">S’inscrire</Button><Button variant="outline" href="#">Programme</Button></div></div>
+    </article>))}</div>
+</Section>

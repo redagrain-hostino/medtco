@@ -1,0 +1,52 @@
+---
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import type { Doctor } from '../../data/site';
+
+interface Props {
+	doctor: Doctor;
+	index: number;
+}
+
+const { doctor: d, index } = Astro.props;
+const city = d.city.charAt(0).toUpperCase() + d.city.slice(1);
+const tel = d.phone ? `tel:${d.phone.replace(/\s/g, '')}` : '#';
+---
+
+<article
+	class="card doc"
+	data-district={d.district}
+	data-role={d.role}
+	data-techs={d.techs.join(',')}
+>
+	<div class="avatar">
+		{d.photo ? <img src={d.photo} alt={d.name} /> : <Icon name="user" />}
+		<b>{index}</b>
+	</div>
+	<div>
+		<h3>{d.name}</h3>
+		<p class="muted" style="margin:2px 0 0;font-size:14px">
+			{d.role} · {d.clinic}
+		</p>
+		<p class="meta">
+			<Icon name="pin" /> {d.district}, {city}
+		</p>
+		{d.phone && <p class="meta"><Icon name="phone" /> {d.phone}</p>}
+		<div class="tags" style="margin-top:10px">
+			{d.techs.map((t) => <Tag>{t}</Tag>)}
+		</div>
+		{
+			(d.website || d.instagram) && (
+				<p style="margin:10px 0 0;font-size:13.5px;display:flex;gap:14px">
+					{d.website && <a class="link link--teal" href={d.website}>Site web</a>}
+					{d.instagram && <a class="link link--teal" href={d.instagram}>Instagram</a>}
+				</p>
+			)
+		}
+	</div>
+	<div class="actions">
+		<a class="round" href={tel} aria-label={`Appeler ${d.name}`}><Icon name="phone" /></a>
+		<a class="round" href="#" aria-label={`WhatsApp ${d.name}`}><Icon name="chat" /></a>
+		<a class="btn" href={tel}>Prendre rendez-vous</a>
+	</div>
+</article>

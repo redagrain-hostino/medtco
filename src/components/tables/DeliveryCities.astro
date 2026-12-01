@@ -1,0 +1,8 @@
+---
+import Section from '../ui/Section.astro';
+import { deliveryCities } from '../../data/tables';
+---
+<Section id="livraison">
+  <div class="section-head"><div><p class="eyebrow eyebrow--teal">Partout au Maroc</p><h2 style="max-width:16ch">Tables de massage et d’examen dans votre ville</h2></div><p>Livraison, installation et SAV assurés par MEDTCO dans tout le Royaume.</p></div>
+  <div class="grid g3" style="gap:16px">{deliveryCities.map((c) => <a class="card" href="#devis" style="text-decoration:none;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-radius:18px"><span><b style="font:400 1.3rem Jost;color:var(--navy)">{c.name}</b><br /><small class="muted">Tables de massage à {c.name}</small></span><span style="font:400 1.9rem Jost;color:#0c2a4a26" aria-hidden="true">{c.ar}</span></a>)}</div>
+</Section>

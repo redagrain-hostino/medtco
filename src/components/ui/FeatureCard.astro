@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; text?: string; kicker?: string; mint?: boolean; icon?: string; iconTone?: 'sky' | 'mint' }
+const { title, text, kicker, mint = false, icon, iconTone = 'sky' } = Astro.props;
+---
+<article class={`card${mint ? ' card--mint' : ''}`}>
+  {icon && <span class={`icon${iconTone === 'mint' ? ' icon--mint' : ''}`}><Icon name={icon} /></span>}
+  {kicker && <p class="eyebrow" style="color:var(--muted)">{kicker}</p>}
+  <h3>{title}</h3>
+  {text && <p class="muted">{text}</p>}
+  <slot />
+</article>

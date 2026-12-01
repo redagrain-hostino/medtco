@@ -1,0 +1,19 @@
+---
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+const { product: p, reverse = false, soft = false } = Astro.props;
+const img = p.id === 's3' ? '/images/s3.png' : '/images/b4.png';
+---
+<Section soft={soft} id={p.id}>
+  <div class="split split--top" style={`grid-template-columns:${reverse ? '1.1fr .9fr' : '.9fr 1.1fr'};gap:56px`}>
+    <div class="imgbox imgbox--cream" style={`aspect-ratio:1/.88;${reverse ? 'order:2' : ''}`}><img src={img} alt={p.name} style="object-fit:contain" /></div>
+    <div style={reverse ? 'order:1' : ''}>
+      <p class="eyebrow eyebrow--teal">{p.kicker}</p><h2 style="font-size:2.6rem">{p.name}</h2><p class="muted">{p.text}</p>
+      <ul class="checklist grid g2" style="gap:10px 24px;margin:22px 0;font-size:14px">{p.features.map((f: string) => <li><Icon name="check" /> {f}</li>)}</ul>
+      <dl class="grid g2" style="gap:0 28px;margin:0 0 20px">{p.specs.map(([k, v]: string[]) => <div style="border-top:1px solid var(--line);padding:12px 0"><dt class="muted sm">{k}</dt><dd style="margin:2px 0 0;font-weight:500;color:var(--navy)">{v}</dd></div>)}</dl>
+      <p class="muted sm" style="font-size:13px">Accessoires : {p.accessories}</p>
+      <div class="btn-row"><Button href="#devis">Demander un devis</Button><Button variant="outline" href="#">Fiche technique (PDF)</Button></div>
+    </div>
+  </div>
+</Section>

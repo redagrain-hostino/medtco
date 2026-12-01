@@ -1,0 +1,15 @@
+---
+import Section from '../ui/Section.astro';
+import { beforeAfter } from '../../data/ignite';
+const tones = [['#e8eef2', '#dde5ed'], ['#e8eef2', '#dde5ed'], ['#e8eef2', '#dde5ed']];
+---
+<div data-audience="patient">
+  <Section>
+    <div class="section-head" style="align-items:end"><h2>Avant / après</h2><p class="muted sm" style="font-size:13px;max-width:none">Photos de patients de nos médecins partenaires, publiées avec leur consentement écrit.</p></div>
+    <div class="grid g3">{beforeAfter.map((c, i) => (
+      <figure style="margin:0"><div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:var(--r);overflow:hidden;height:260px">
+        <div style={`background:${tones[i][0]};display:flex;align-items:flex-end;padding:14px;font:600 10.5px Inter;letter-spacing:.08em;color:var(--muted)`}>AVANT</div>
+        <div style={`background:${tones[i][1]};display:flex;align-items:flex-end;padding:14px;font:600 10.5px Inter;letter-spacing:.08em;color:var(--muted)`}>APRÈS</div></div>
+        <figcaption class="muted sm" style="margin-top:10px">[{c}]</figcaption></figure>))}</div>
+  </Section>
+</div>

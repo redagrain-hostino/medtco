@@ -1,0 +1,4 @@
+---
+const { post } = Astro.props;
+---
+<article class="card" style="padding:26px 28px;border-radius:20px;display:flex;flex-direction:column;min-height:210px"><p class="eyebrow eyebrow--teal">{post.category}</p><h3 style="font-size:1.25rem">{post.title}</h3><p class="muted" style="font-size:14px;flex:1">{post.excerpt}</p><a class="arrow-link arrow-link--teal" style="font-size:14px" href={`/blog/${post.slug}`}>Lire l’article →</a></article>

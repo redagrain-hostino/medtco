@@ -1,0 +1,10 @@
+---
+import Section from '../ui/Section.astro';
+import { options } from '../../data/tables';
+---
+<Section>
+  <div class="section-head"><div><p class="eyebrow eyebrow--teal">Nuuna B4 Pro · options médecins</p><h2>Options gynécologie et greffe de cheveux</h2></div><a class="link" href="#devis">Ajouter une option au devis</a></div>
+  <div class="grid g3">{options.map((o) => (
+    <article class="card" style="padding:0;overflow:hidden"><div class="ph" style="border-radius:0;min-height:170px;background:#f3f6f8">[Photo {o.title}]</div>
+      <div style="padding:22px 24px"><p class="eyebrow" style="color:var(--teal)">{o.kicker}</p><h3 style="font-size:1.2rem">{o.title}</h3><p class="muted" style="margin:0;font-size:14px">{o.text}</p></div></article>))}</div>
+</Section>

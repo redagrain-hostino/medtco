@@ -1,0 +1,15 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { technologies } from '../../data/ignite';
+---
+<Section soft id="technologies">
+  <SectionHeading eyebrow="Technologies" title="Une plateforme, plusieurs technologies" />
+  <div class="grid g3" style="gap:22px">
+    {technologies.map((t) => (
+      <article class="card" style="padding:0;overflow:hidden"><div class="imgbox" style="border-radius:0;height:170px"><img src={t.img} alt="" style="object-fit:cover" /></div>
+        <div style="padding:24px 26px 28px"><p class="eyebrow" style="color:var(--muted)">{t.kicker}</p><h3>{t.title}</h3><p class="muted" style="font-size:14px">{t.text}</p></div></article>))}
+    <article class="card" style="background:var(--navy);border:0;color:#fff;display:flex;flex-direction:column;justify-content:space-between"><div><p class="eyebrow" style="color:#8fc7ec">Combinaisons</p><h3 style="color:#fff;font-size:1.5rem">Associer les technologies pour aller plus loin</h3><p style="opacity:.85;font-size:14px">Les protocoles combinés RFAL + Morpheus8 font l’objet de publications dans l’Aesthetic Surgery Journal.</p></div>
+      <a class="arrow-link" style="color:#fff" href="#publications">Voir les détails →</a></article>
+  </div>
+</Section>

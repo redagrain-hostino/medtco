@@ -1,0 +1,15 @@
+---
+import Section from '../ui/Section.astro';
+const past = [
+  { type: 'Expert to Expert', title: 'Expert to Expert Morpheus', text: 'Une rencontre entre médecins autour de Morpheus8.', bg: '#dcecf5' },
+  { type: 'Conférence', title: 'Nouveaux protocoles pour une meilleure prise en charge pondérale', text: 'Les dernières innovations avec Tanita, Dalyance et Onda.', bg: '#e3f2ef' },
+  { type: 'Masterclass', title: 'Masterclass sur l’Elysion Pro 3500', text: 'Innovation et excellence en médecine esthétique.', bg: '#e8edf1' },
+  { type: 'Journée', title: 'Journée mondiale du diabète', text: 'Célébration et engagement autour de la journée mondiale.', bg: '#e3efec' },
+];
+---
+<Section soft>
+  <div class="section-head" style="align-items:center"><h2 style="font-size:1.8rem">Revivez nos événements</h2><span class="muted sm">Éditions MEDTCO Tunisie</span></div>
+  <div class="grid g4" style="gap:18px;align-items:start">{past.map((p) => (
+    <article class="card" style="padding:0;overflow:hidden;border-radius:20px"><div style={`background:${p.bg};height:150px;position:relative`}><span style="position:absolute;left:12px;bottom:12px;background:#fff;border-radius:999px;padding:3px 10px;font-size:11px;color:var(--muted)">[Photos de l’événement]</span></div>
+      <div style="padding:22px"><p class="eyebrow" style="color:var(--muted)">{p.type}</p><h3 style="font-size:1.2rem">{p.title}</h3><p class="muted" style="font-size:14px">{p.text}</p><a class="arrow-link arrow-link--teal" style="font-size:14px" href="#">En savoir plus →</a></div></article>))}</div>
+</Section>

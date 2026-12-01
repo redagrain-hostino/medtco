@@ -1,0 +1,45 @@
+---
+interface Props {
+	title: string;
+	text: string;
+	cta: string;
+	placeholder?: string;
+	withCity?: boolean;
+}
+
+const { title, text, cta, placeholder = 'Votre email', withCity = false } = Astro.props;
+---
+
+<div class="banner">
+	<div style="max-width:380px">
+		<h2 style="font-size:2rem">{title}</h2>
+		<p>{text}</p>
+	</div>
+	<form class="inline-form" method="post" action="#">
+		<input type="email" name="email" placeholder={placeholder} aria-label={placeholder} required />
+		{
+			withCity && (
+				<select name="ville" aria-label="Ville">
+					<option>Marrakech</option>
+					<option>Casablanca</option>
+				</select>
+			)
+		}
+		<button class="btn btn--ghost" type="submit" style="padding-inline:28px">{cta}</button>
+	</form>
+	<p class="form-status" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLFormElement>('.inline-form').forEach((form) => {
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			const banner = form.closest('.banner');
+			const status = banner?.querySelector<HTMLElement>('.form-status');
+			if (status) {
+				status.textContent = '✓ Inscription enregistrée (simulation locale).';
+			}
+			form.reset();
+		});
+	});
+</script>

@@ -1,0 +1,10 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import FeatureCard from '../ui/FeatureCard.astro';
+import { treatmentAreas } from '../../data/site';
+---
+<Section soft>
+  <SectionHeading eyebrow="Traitements" title="Que souhaitez-vous traiter ?" />
+  <div class="grid g3">{treatmentAreas.map((t) => <FeatureCard icon={t.icon} title={t.title} text={t.text}><p style="margin:28px 0 0;font:500 12.5px Inter;color:var(--blue)">{t.techs}</p></FeatureCard>)}</div>
+</Section>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import NewsletterBanner from '../../components/ui/NewsletterBanner.astro';
+import { allPosts, type Post } from '../../data/posts';
+
+export function getStaticPaths() {
+	return allPosts.map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}));
+}
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout title={post.title} description={post.excerpt}>
+	<PageHero
+		crumbs={[
+			{ label: 'Accueil', href: '/' },
+			{ label: 'Blog', href: '/blog' },
+			{ label: post.title },
+		]}
+		eyebrow={post.category}
+		title={post.title}
+		intro={post.excerpt}
+	>
+		{post.date && <p class="muted sm">Publié le {post.date}</p>}
+	</PageHero>
+
+	<Section>
+		<article style="max-width:740px;margin-inline:auto">
+			{post.content.map((paragraph) => <p>{paragraph}</p>)}
+			<p style="margin-top:32px">
+				<a class="arrow-link arrow-link--teal" href="/blog">← Retour aux articles</a>
+			</p>
+		</article>
+	</Section>
+
+	<Section soft>
+		<NewsletterBanner
+			title="La lettre MEDTCO"
+			text="Nouveaux articles, technologies et événements, une fois par mois."
+			cta="S’abonner"
+		/>
+	</Section>
+</BaseLayout>

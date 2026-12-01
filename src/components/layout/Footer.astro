@@ -1,0 +1,32 @@
+---
+import { footerCols, contact } from '../../data/site';
+---
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a href="/" class="logo"><img src="/images/logo.png" alt="MEDTCO Morocco" style="height:38px;margin-bottom:16px" /></a>
+        <p class="muted" style="max-width:28ch">Medical Trading Company — distributeur de technologies médico-esthétiques depuis 2012.</p>
+        <p><a style="text-decoration:underline" href="#">Facebook</a> &nbsp;&nbsp; <a style="text-decoration:underline" href="#">Instagram</a></p>
+      </div>
+      {footerCols.map((c) => (
+        <div>
+          <h4>{c.title}</h4>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}{c.title === 'Villes' && <li class="muted">Rabat · Tanger — bientôt</li>}</ul>
+        </div>
+      ))}
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li><li>{contact.phone}</li><li>SAV : {contact.sav}</li><li>{contact.address}</li>
+          <li class="muted">{contact.hours}</li><li class="muted">Siège : {contact.hq}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 MEDTCO — Medical Trading Company</span>
+      <span>Les informations de ce site ne remplacent pas une consultation médicale.</span>
+      <a href="/mentions-legales">Mentions légales</a>
+    </div>
+  </div>
+</footer>

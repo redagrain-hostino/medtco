@@ -1,0 +1,17 @@
+---
+import Icon from '../ui/Icon.astro';
+import { topLinks, contact } from '../../data/site';
+const path = Astro.url.pathname;
+const active = (href: string) => (href.startsWith('/evenements') && path.startsWith('/evenements')) || (href === '/sav' && path.startsWith('/sav'));
+---
+<div class="topbar">
+  <div class="container">
+    <nav aria-label="Liens rapides">
+      {topLinks.map((l) => <a href={l.href} class={active(l.href) ? 'on' : ''}>{l.label}</a>)}
+    </nav>
+    <div>
+      <span><Icon name="phone" /> Ligne SAV : {contact.sav}</span>
+      <a href={`mailto:${contact.email}`} style="font-weight:400">{contact.email}</a>
+    </div>
+  </div>
+</div>

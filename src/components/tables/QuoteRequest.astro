@@ -1,0 +1,18 @@
+---
+import Section from '../ui/Section.astro';
+import Accordion from '../ui/Accordion.astro';
+import LeadForm from '../ui/LeadForm.astro';
+import { faq } from '../../data/tables';
+---
+<Section soft><div style="max-width:780px;margin:auto"><h2>Questions fréquentes</h2><Accordion items={faq} /></div></Section>
+<Section id="devis">
+  <div class="grid" style="grid-template-columns:.8fr 1.2fr;gap:48px;align-items:stretch">
+    <div style="position:relative;border-radius:28px;overflow:hidden;min-height:520px;background:#e9dcc9"><img src="/images/devis.png" alt="Fauteuil Nuuna B4 Pro" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+      <div class="card" style="position:absolute;left:18px;right:18px;bottom:18px;padding:22px 24px;border-radius:18px"><h3 style="font-size:1.6rem">Demander un devis</h3><p class="muted" style="margin:0;font-size:14px">Un conseiller MEDTCO vous rappelle avec le tarif livré-installé.</p></div></div>
+    <div class="formcard"><LeadForm submit="Envoyer la demande" fields={[
+      { name: 'nom', label: 'Nom complet', placeholder: 'Nom et prénom' }, { name: 'etablissement', label: 'Établissement', type: 'select', options: ['Spa / hôtel', 'Institut', 'Cabinet médical'] },
+      { name: 'ville', label: 'Ville', type: 'select', options: ['Marrakech', 'Casablanca', 'Rabat', 'Tanger', 'Agadir', 'Fès'] }, { name: 'produit', label: 'Produit', type: 'select', options: ['Nuuna S3 Pro + — massage & spa', 'Nuuna B4 Pro — examen médical'] },
+      { name: 'options', label: 'Options B4 Pro', type: 'checkgroup', options: ['Set gynécologique', 'Têtière Face+ (NGGA006)', 'Têtière concave (NGGA008)'] },
+      { name: 'tel', label: 'Téléphone / WhatsApp', type: 'tel', placeholder: '+212 6 …' }, { name: 'email', label: 'Email', type: 'email', placeholder: 'vous@exemple.ma' }, { name: 'message', label: 'Message', type: 'textarea' } ]} /></div>
+  </div>
+</Section>

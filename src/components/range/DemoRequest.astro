@@ -1,0 +1,15 @@
+---
+import Section from '../ui/Section.astro';
+import LeadForm from '../ui/LeadForm.astro';
+import Icon from '../ui/Icon.astro';
+---
+<div data-audience="medecin" hidden id="demo"><Section>
+  <div class="split split--top" style="grid-template-columns:1fr 1.1fr;gap:72px">
+    <div><h2 style="max-width:10ch">Demander une démonstration</h2><p class="muted" style="max-width:40ch">Un spécialiste MEDTCO vous présente IgniteRF dans votre cabinet, à Casablanca, Marrakech ou ailleurs au Maroc.</p>
+      <ul class="checklist" style="margin-top:24px">{['Démonstration sur site', 'Formation et accompagnement clinique', 'Profil médecin sur medtco.ma'].map((i) => <li><Icon name="check" /> {i}</li>)}</ul></div>
+    <div class="formcard"><LeadForm submit="Envoyer la demande" fields={[
+      { name: 'nom', label: 'Nom complet', placeholder: 'Dr …' }, { name: 'specialite', label: 'Spécialité', type: 'select', options: ['Chirurgien plasticien', 'Dermatologue', 'Médecin esthétique'] },
+      { name: 'ville', label: 'Ville', type: 'select', options: ['Marrakech', 'Casablanca', 'Autre'] }, { name: 'tel', label: 'Téléphone / WhatsApp', type: 'tel', placeholder: '+212 6 …' },
+      { name: 'message', label: 'Message', type: 'textarea' }, { name: 'annuaire', label: 'Je souhaite apparaître dans l’annuaire des médecins medtco.ma', type: 'checkbox' } ]} /></div>
+  </div>
+</Section></div>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import Section from '../components/ui/Section.astro';
+import UpcomingEvents from '../components/events/UpcomingEvents.astro';
+import PastEvents from '../components/events/PastEvents.astro';
+import NewsletterBanner from '../components/ui/NewsletterBanner.astro';
+---
+<BaseLayout title="Événements médicaux" description="Formations, masterclasses et rencontres entre experts MEDTCO.">
+  <PageHero soft teal asideEnd crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Événements médicaux' }]} eyebrow="Événements médicaux" title="Formations, masterclasses et rencontres entre experts" intro="Accédez aux événements MEDTCO réservés aux médecins et aux partenaires : démonstrations, protocoles et partage d’expérience.">
+    <div slot="aside"><Button href="#invitations">Recevoir les invitations</Button></div>
+  </PageHero>
+  <UpcomingEvents /><PastEvents />
+  <Section id="invitations"><NewsletterBanner withCity title="Recevoir les invitations" text="Soyez informé des prochaines masterclasses et rencontres au Maroc." cta="S’inscrire" placeholder="Email professionnel" /></Section>
+</BaseLayout>

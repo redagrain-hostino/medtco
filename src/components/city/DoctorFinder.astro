@@ -1,0 +1,143 @@
+---
+import DoctorCard from './DoctorCard.astro';
+import CityMap from './CityMap.astro';
+import type { City, Doctor } from '../../data/site';
+
+interface Props {
+	city: City;
+	doctors: Doctor[];
+}
+
+const { city, doctors } = Astro.props;
+const zones = ['Toutes les zones', 'Visage & cou', 'Corps', 'Peau & texture'];
+---
+
+<section class="section" style="padding:44px 0 88px">
+	<div class="container">
+		<div class="chips" id="zone-chips">
+			{
+				zones.map((z, i) => (
+					<button type="button" class={`chip${i === 0 ? ' on' : ''}`} data-zone={z}>
+						{z}
+					</button>
+				))
+			}
+		</div>
+		<div class="filters">
+			<label class="sel">
+				Quartier
+				<select id="filter-district">
+					<option value="">Tous</option>
+					{city.districts.map((q) => <option value={q}>{q}</option>)}
+				</select>
+			</label>
+			<label class="sel">
+				Spécialité
+				<select id="filter-role">
+					<option value="">Toutes</option>
+					<option value="Chirurgien plasticien">Chirurgien plasticien</option>
+					<option value="Dermatologue">Dermatologue</option>
+					<option value="Médecin esthétique">Médecin esthétique</option>
+				</select>
+			</label>
+			<label class="sel">
+				Technologie
+				<select id="filter-tech">
+					<option value="">Toutes</option>
+					{['FaceTite', 'AccuTite', 'BodyTite', 'QuantumRF', 'Morpheus8', 'IgniteRF'].map((t) => (
+						<option value={t}>{t}</option>
+					))}
+				</select>
+			</label>
+		</div>
+		<p id="doctors-count" class="muted sm" style="font-size:14px" data-city={city.name}>
+			{doctors.length} médecins équipés à {city.name}
+		</p>
+		<div class="finder">
+			<div class="grid" id="doctors-list" style="gap:14px">
+				{doctors.map((d, i) => <DoctorCard doctor={d} index={i + 1} />)}
+				<div id="doctors-empty" class="empty-state" hidden>
+					<p style="margin-bottom:12px">Aucun médecin ne correspond à ces critères.</p>
+					<button type="button" id="reset-filters" class="btn btn--outline">
+						Réinitialiser les filtres
+					</button>
+				</div>
+			</div>
+			<CityMap count={doctors.length} />
+		</div>
+	</div>
+</section>
+
+<script>
+	const zoneTechs: Record<string, string[]> = {
+		'Visage & cou': ['FaceTite', 'AccuTite', 'Morpheus8', 'IgniteRF'],
+		Corps: ['BodyTite', 'QuantumRF', 'Morpheus8', 'IgniteRF'],
+		'Peau & texture': ['Morpheus8', 'IgniteRF'],
+	};
+
+	const zoneButtons = document.querySelectorAll<HTMLButtonElement>('#zone-chips .chip');
+	const districtSel = document.getElementById('filter-district') as HTMLSelectElement | null;
+	const roleSel = document.getElementById('filter-role') as HTMLSelectElement | null;
+	const techSel = document.getElementById('filter-tech') as HTMLSelectElement | null;
+	const cards = document.querySelectorAll<HTMLElement>('#doctors-list .doc');
+	const countEl = document.getElementById('doctors-count');
+	const emptyEl = document.getElementById('doctors-empty');
+	const resetBtn = document.getElementById('reset-filters');
+
+	let activeZone = 'Toutes les zones';
+
+	const applyFilters = () => {
+		const district = districtSel?.value ?? '';
+		const role = roleSel?.value ?? '';
+		const tech = techSel?.value ?? '';
+		const allowedZoneTechs = zoneTechs[activeZone];
+
+		let visible = 0;
+		cards.forEach((card) => {
+			const cardDistrict = card.dataset.district ?? '';
+			const cardRole = card.dataset.role ?? '';
+			const cardTechs = (card.dataset.techs ?? '').split(',').filter(Boolean);
+
+			const okDistrict = !district || cardDistrict === district;
+			const okRole = !role || cardRole === role;
+			const okTech = !tech || cardTechs.includes(tech);
+			const okZone = !allowedZoneTechs || cardTechs.some((t) => allowedZoneTechs.includes(t));
+
+			const show = okDistrict && okRole && okTech && okZone;
+			card.hidden = !show;
+			if (show) visible += 1;
+		});
+
+		if (countEl) {
+			const cityName = countEl.dataset.city ?? '';
+			countEl.textContent = `${visible} médecin${visible > 1 ? 's' : ''} équipé${visible > 1 ? 's' : ''} à ${cityName}`;
+		}
+		if (emptyEl) {
+			emptyEl.hidden = visible > 0;
+		}
+	};
+
+	const setZone = (zone: string) => {
+		activeZone = zone;
+		zoneButtons.forEach((btn) => btn.classList.toggle('on', btn.dataset.zone === zone));
+		applyFilters();
+	};
+
+	zoneButtons.forEach((btn) => {
+		btn.addEventListener('click', () => setZone(btn.dataset.zone ?? 'Toutes les zones'));
+	});
+
+	[districtSel, roleSel, techSel].forEach((sel) => sel?.addEventListener('change', applyFilters));
+
+	resetBtn?.addEventListener('click', () => {
+		if (districtSel) districtSel.value = '';
+		if (roleSel) roleSel.value = '';
+		if (techSel) techSel.value = '';
+		setZone('Toutes les zones');
+	});
+
+	const initialZone = new URLSearchParams(location.search).get('zone');
+	if (initialZone && zoneTechs[initialZone]) {
+		setZone(initialZone);
+	}
+</script>

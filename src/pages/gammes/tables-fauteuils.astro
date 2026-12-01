@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TablesHero from '../../components/tables/TablesHero.astro';
+import ProductSection from '../../components/tables/ProductSection.astro';
+import OptionsGrid from '../../components/tables/OptionsGrid.astro';
+import CompareTable from '../../components/tables/CompareTable.astro';
+import DeliveryCities from '../../components/tables/DeliveryCities.astro';
+import QuoteRequest from '../../components/tables/QuoteRequest.astro';
+import { products } from '../../data/tables';
+---
+<BaseLayout title="Tables de massage et d’examen médical" description="Gamme Naggura Nuuna : livraison, installation et SAV par MEDTCO au Maroc.">
+  <TablesHero />
+  <ProductSection product={products[0]} soft />
+  <ProductSection product={products[1]} reverse />
+  <OptionsGrid /><CompareTable /><DeliveryCities /><QuoteRequest />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Tag from '../ui/Tag.astro';
+import { cities, doctors } from '../../data/site';
+
+const bg = ['var(--mint)', 'var(--sky)'];
+---
+
+<Section>
+	<SectionHeading
+		tone="teal"
+		eyebrow="Médecins partenaires"
+		title="Trouvez un médecin équipé dans votre ville"
+	/>
+	<div class="grid g2" style="gap:24px">
+		{
+			cities.map((c, i) => {
+				const count = doctors.filter((d) => d.city === c.slug).length;
+				return (
+					<a
+						href={`/villes/${c.slug}`}
+						class="card"
+						style={`background:${bg[i]};border:0;text-decoration:none;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;position:relative`}
+					>
+						<div style="display:flex;justify-content:space-between;align-items:flex-start">
+							<Tag dot>
+								<span style="color:var(--teal-d)">{count} médecins partenaires</span>
+							</Tag>
+							<span
+								style="font:400 3.2rem Jost;color:#0b80781f;line-height:1"
+								aria-hidden="true"
+							>
+								{c.arabic}
+							</span>
+						</div>
+						<div>
+							<h3 style="font-size:2.2rem;margin:0">{c.name}</h3>
+							<span class="arrow-link arrow-link--blue">Chirurgie esthétique à {c.name} →</span>
+						</div>
+					</a>
+				);
+			})
+		}
+	</div>
+	<div class="chips" style="margin-top:22px">
+		<span class="muted sm">Bientôt :</span>
+		{['Rabat', 'Tanger', 'Agadir', 'Fès'].map((v) => <span class="chip chip--muted" style="background:#fff">{v}</span>)}
+	</div>
+</Section>

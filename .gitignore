@@ -7,6 +7,9 @@ dist/
 # dependencies
 node_modules/
 
+# lock file (optional — keep if you want reproducible installs)
+# package-lock.json
+
 # logs
 npm-debug.log*
 yarn-debug.log*
@@ -16,9 +19,13 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.local
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
+
+# Windows thumbnails
+Thumbs.db

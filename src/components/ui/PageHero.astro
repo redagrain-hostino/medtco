@@ -1,0 +1,20 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; soft?: boolean; teal?: boolean; crumbs?: { label: string; href?: string }[]; subtitle?: string; asideEnd?: boolean }
+const { eyebrow, title, intro, soft = false, teal = false, crumbs, subtitle, asideEnd = false } = Astro.props;
+import Breadcrumb from './Breadcrumb.astro';
+const hasAside = Astro.slots.has('aside');
+---
+<section class={`hero${soft ? ' hero--soft' : ''}`}>
+  {crumbs && <Breadcrumb items={crumbs} />}
+  <div class={`container ${hasAside ? 'split' : ''}`}>
+    <div>
+      {Astro.slots.has('before') && <div style="margin-bottom:24px"><slot name="before" /></div>}
+      {eyebrow && <p class={`eyebrow${teal ? ' eyebrow--teal' : ''}`}>{eyebrow}</p>}
+      <h1>{title}</h1>
+      {subtitle && <p class="sub">{subtitle}</p>}
+      {intro && <p class="lead">{intro}</p>}
+      <slot />
+    </div>
+    {hasAside && <div style={asideEnd ? 'align-self:end;justify-self:end' : undefined}><slot name="aside" /></div>}
+  </div>
+</section>

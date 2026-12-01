@@ -1,0 +1,8 @@
+---
+interface Props { title: string; text?: string }
+const { title, text } = Astro.props;
+---
+<div class="banner">
+  <div><h2 style="font-size:2rem">{title}</h2>{text && <p>{text}</p>}</div>
+  <div class="btn-row"><slot /></div>
+</div>

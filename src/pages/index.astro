@@ -1,11 +1,16 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import AudienceCards from '../components/home/AudienceCards.astro';
+import RangesPreview from '../components/home/RangesPreview.astro';
+import WhyMedtco from '../components/home/WhyMedtco.astro';
+import TreatmentAreas from '../components/home/TreatmentAreas.astro';
+import CitiesTeaser from '../components/home/CitiesTeaser.astro';
+import DoctorsNetwork from '../components/home/DoctorsNetwork.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import DoctorsBanner from '../components/home/DoctorsBanner.astro';
 ---
-
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Technologies esthétiques de référence" description="Trouvez un médecin équipé des technologies IgniteRF à Casablanca et Marrakech.">
+  <HomeHero /><AudienceCards /><RangesPreview /><WhyMedtco /><TreatmentAreas />
+  <CitiesTeaser /><DoctorsNetwork /><HowItWorks /><DoctorsBanner />
+</BaseLayout>

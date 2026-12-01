@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import { contact } from '../data/site';
+---
+
+<BaseLayout
+	title="Mentions légales"
+	description="Informations légales et avertissement médical du site MEDTCO Maroc."
+>
+	<PageHero
+		soft
+		crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Mentions légales' }]}
+		eyebrow="Informations réglementaires"
+		title="Mentions légales"
+		intro="Informations relatives à l’éditeur du site medtco.ma et à l’utilisation des contenus."
+	/>
+
+	<Section>
+		<div class="grid g2" style="gap:28px">
+			<article class="card">
+				<h2>Éditeur du site</h2>
+				<p><strong>MEDTCO — Medical Trading Company</strong></p>
+				<p class="muted">
+					Distributeur de technologies médico-esthétiques.<br />
+					Siège : {contact.hq}<br />
+					Adresse Maroc : {contact.address}<br />
+					Email : <a class="link link--teal" href={`mailto:${contact.email}`}>{contact.email}</a>
+				</p>
+			</article>
+
+			<article class="card">
+				<h2>Information médicale</h2>
+				<p class="muted">
+					Les informations présentées sur ce site ont un caractère strictement informatif et ne
+					remplacent en aucun cas une consultation médicale. Seul un médecin qualifié peut évaluer
+					votre situation et déterminer le traitement adapté.
+				</p>
+			</article>
+		</div>
+	</Section>
+</BaseLayout>

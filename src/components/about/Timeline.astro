@@ -1,0 +1,13 @@
+---
+import Section from '../ui/Section.astro';
+const items = [
+  { year: '2012', title: 'Création de MEDTCO à Tunis', text: 'Distribution d’équipements médico-esthétiques et d’amincissement.' },
+  { year: '12+ ans', title: 'Aux côtés des médecins et cliniques', text: 'Installation, formation et SAV auprès des cabinets, cliniques et centres esthétiques.' },
+  { year: '[Année]', title: 'Lancement de MEDTCO Maroc', text: 'IgniteRF by InMode, à Casablanca et Marrakech.' },
+];
+---
+<Section><h2 style="font-size:1.8rem;margin-bottom:32px">Notre parcours</h2>
+  <div class="grid g3">{items.map((i) => <div class="step"><p style="font:400 1.9rem Jost;color:var(--teal);margin:0 0 8px">{i.year}</p><h3 style="font-size:1.15rem">{i.title}</h3><p class="muted" style="font-size:14px">{i.text}</p></div>)}</div>
+  <h3 style="margin:72px 0 24px;font-size:1.6rem">Nos partenaires au Maroc</h3>
+  <div class="grid g3">{['INMODE', '[Partenaire]', '[Partenaire]'].map((p, i) => <div class="card" style={`text-align:center;padding:34px;${i ? 'color:var(--muted);font-size:13px' : 'font:500 1.5rem Jost;letter-spacing:.2em;color:var(--navy)'}`}>{p}</div>)}</div>
+</Section>

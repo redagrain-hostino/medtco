@@ -1,0 +1,5 @@
+---
+interface Props { soft?: boolean; teal?: boolean; id?: string }
+const { soft = false, teal = false, id } = Astro.props;
+---
+<section id={id} class={`section${soft ? ' section--soft' : ''}${teal ? ' section--teal' : ''}`}><div class="container"><slot /></div></section>

@@ -1,0 +1,16 @@
+---
+import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
+import { forWhom } from '../../data/site';
+const { city } = Astro.props;
+---
+<Section>
+  <div class="split split--top" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <h2 style="max-width:18ch">Chirurgie esthétique à {city} : bien s’orienter</h2>
+      <p>La chirurgie esthétique classique (lifting, abdominoplastie) reste la référence pour les relâchements importants. Entre les soins non invasifs et le bloc opératoire, les technologies mini-invasives par radiofréquence offrent une option intermédiaire : de très petites incisions, sans grande cicatrice, avec un temps de récupération généralement plus court.</p>
+      <p>Les médecins référencés sur cette page exercent à {city} et sont équipés des technologies distribuées par MEDTCO. Seul votre médecin peut déterminer, en consultation, le traitement adapté à votre situation.</p>
+    </div>
+    <aside class="card" style="background:var(--soft);border-color:var(--line)"><h3>Pour qui ?</h3><ul class="checklist">{forWhom.map((f) => <li><Icon name="check" /><span>{f}</span></li>)}</ul></aside>
+  </div>
+</Section>

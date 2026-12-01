@@ -1,0 +1,5 @@
+---
+interface Props { dot?: boolean; dark?: boolean }
+const { dot = false, dark = false } = Astro.props;
+---
+<span class={`tag${dot ? ' tag--dot' : ''}${dark ? ' tag--dark' : ''}`}><slot /></span>

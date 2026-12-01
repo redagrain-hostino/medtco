@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import Section from '../components/ui/Section.astro';
+import StepsGrid from '../components/ui/StepsGrid.astro';
+import SavContactCard from '../components/sav/SavContactCard.astro';
+import InterventionForm from '../components/sav/InterventionForm.astro';
+const commitments = [
+  { title: 'Ingénieurs spécialisés', text: 'Une équipe technique formée sur chacune des technologies distribuées.' },
+  { title: 'Intervention rapide', text: 'Un service rapide et efficace : [délai d’intervention à préciser].' },
+  { title: 'Suivi rigoureux', text: 'Un accompagnement personnalisé et un historique pour chaque appareil.' },
+  { title: 'Normes respectées', text: 'Le bon fonctionnement de vos dispositifs, dans le respect des normes de sécurité et de performance.' },
+];
+---
+<BaseLayout title="Service après-vente" description="SAV MEDTCO : installation, formation, maintenance et réparation.">
+  <PageHero teal crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Service après-vente' }]} eyebrow="Service après-vente médical" title="Vos équipements, suivis bien après l’installation." intro="Notre service après-vente garantit la fiabilité et la performance continue de vos équipements. Nos ingénieurs spécialisés vous accompagnent à chaque étape, de l’installation à la maintenance régulière et à la réparation.">
+    <div class="btn-row" style="margin-top:8px"><Button href="#intervention">Demander une intervention</Button><Button variant="outline" href="tel:+212"><Icon name="phone" /> Appeler le SAV</Button></div>
+    <SavContactCard slot="aside" />
+  </PageHero>
+  <Section soft><h2 style="margin-bottom:36px">Un accompagnement à chaque étape</h2>
+    <StepsGrid cols={4} items={[{ title: 'Installation', text: 'Mise en service sur site et vérification des réglages.' }, { title: 'Formation', text: 'Prise en main de l’appareil par vous et vos équipes.' }, { title: 'Maintenance', text: 'Un suivi régulier pour préserver la performance de vos dispositifs.' }, { title: 'Réparation', text: 'Diagnostic et intervention rapides pour limiter l’interruption de votre pratique.' }]} /></Section>
+  <Section><h2 style="font-size:1.8rem;margin-bottom:28px">Nos engagements</h2><div class="grid g4" style="gap:16px">{commitments.map((c) => <article class="card card--mint" style="padding:26px;border-radius:18px"><h3 style="font-size:1.15rem">{c.title}</h3><p class="muted" style="font-size:14px">{c.text}</p></article>)}</div></Section>
+  <InterventionForm />
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import Section from '../ui/Section.astro';
+import { patientFit, expectations } from '../../data/ignite';
+---
+<div data-audience="patient">
+  <Section>
+    <div class="split split--top" style="grid-template-columns:1fr 1.5fr;gap:72px">
+      <div><p class="eyebrow">Pour les patients</p><h2 style="max-width:12ch">IgniteRF est-il fait pour vous ?</h2><p class="muted" style="max-width:34ch">Seul un médecin peut le confirmer en consultation. Ces profils sont ceux pour qui la plateforme a été pensée.</p></div>
+      <ol style="list-style:none;padding:0;margin:0;border-top:1px solid var(--line)">{patientFit.map((p, i) => <li style="display:grid;grid-template-columns:64px 1fr;gap:8px;padding:24px 0;border-bottom:1px solid var(--line);font-size:1.05rem;color:var(--navy)"><span class="muted">{String(i + 1).padStart(2, '0')}</span><span>{p}</span></li>)}</ol>
+    </div>
+  </Section>
+  <section class="section" style="padding-top:0"><div class="container"><h2 style="margin-bottom:28px">Ce que vous pouvez attendre</h2>
+    <div class="grid g3">{expectations.map((e) => <article class="card card--mint" style="padding:26px 28px"><h3 style="font-size:1.2rem">{e.title}</h3><p class="muted" style="font-size:14px">{e.text}</p></article>)}</div></div></section>
+</div>

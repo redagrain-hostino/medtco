@@ -1,0 +1,12 @@
+---
+import Section from '../ui/Section.astro';
+import Accordion from '../ui/Accordion.astro';
+const { city } = Astro.props;
+const items = [
+  { q: 'Quelle différence entre chirurgie et médecine esthétique ?', a: 'La chirurgie retire ou repositionne les tissus par incision. Les technologies mini-invasives comme FaceTite ou BodyTite chauffent les tissus sous la peau via de très petites incisions pour les rétracter, avec une récupération généralement plus courte.' },
+  { q: `Combien coûte un traitement à ${city} ?`, a: 'Le tarif dépend de la zone, du nombre de séances et du praticien. Il est établi après consultation : contactez directement le cabinet.' },
+  { q: `Comment choisir son médecin à ${city} ?`, a: 'Vérifiez la spécialité du praticien, son inscription à l’Ordre et son expérience de la technologie envisagée. Tous les médecins listés ici sont équipés par MEDTCO.' },
+  { q: 'Combien de temps dure la récupération ?', a: 'Elle varie selon la technologie et la zone traitée. Votre médecin vous indiquera un délai précis lors de la consultation.' },
+];
+---
+<Section soft><div style="max-width:780px;margin:auto"><h2>Questions fréquentes — {city}</h2><Accordion items={items} /></div></Section>
