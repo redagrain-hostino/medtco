@@ -3,6 +3,7 @@ import Section from '../ui/Section.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import Tag from '../ui/Tag.astro';
+import Mark from '../ui/Mark.astro';
 import { contact } from '../../data/site';
 const perks = [
   { icon: 'cap', title: 'Formation clinique', text: 'Prise en main, protocoles et accompagnement des premiers cas.' },
@@ -12,6 +13,7 @@ const perks = [
 ];
 ---
 <Section teal>
+  <Mark height="560px" bottom="-120px" right="-30px" opacity={0.1} />
   <div class="split split--top" style="grid-template-columns:1fr 1.1fr;gap:72px;padding-block:16px">
     <div><Tag dark>Espace médecins</Tag><h2 style="color:#fff;font-weight:300;font-size:2.6rem;margin-top:18px">Équipez votre cabinet. Nous vous aidons à le faire savoir.</h2>
       <p style="opacity:.92;max-width:46ch">Chaque médecin équipé par MEDTCO dispose d’un profil sur medtco.ma, référencé sur les recherches « chirurgie esthétique » de sa ville.</p>

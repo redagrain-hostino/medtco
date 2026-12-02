@@ -42,52 +42,5 @@ const current = (href: string) =>
 			}
 			<a class="btn" href="/villes/casablanca">Prendre rendez-vous</a>
 		</nav>
-		<button
-			type="button"
-			class="nav-toggle"
-			aria-expanded="false"
-			aria-controls="mobile-nav"
-			aria-label="Ouvrir le menu"
-		>
-			<svg
-				width="22"
-				height="22"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="2"
-				aria-hidden="true"
-			>
-				<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"></path>
-			</svg>
-		</button>
-	</div>
-
-	<div id="mobile-nav" class="mobile-nav" hidden>
-		<div class="container">
-			<div class="mobile-sub">
-				{techMenu.map((m) => <a href={m.href}>{m.label}</a>)}
-			</div>
-			{mainNav.map((l) => <a href={l.href}>{l.label}</a>)}
-		</div>
 	</div>
 </header>
-
-<script>
-	const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
-	const menu = document.getElementById('mobile-nav');
-
-	toggle?.addEventListener('click', () => {
-		if (!menu) return;
-		const isOpen = !menu.hasAttribute('hidden');
-		menu.toggleAttribute('hidden', isOpen);
-		toggle.setAttribute('aria-expanded', String(!isOpen));
-	});
-
-	menu?.querySelectorAll('a').forEach((link) => {
-		link.addEventListener('click', () => {
-			menu.setAttribute('hidden', '');
-			toggle?.setAttribute('aria-expanded', 'false');
-		});
-	});
-</script>

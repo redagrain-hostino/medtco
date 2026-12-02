@@ -11,6 +11,8 @@ interface Props {
 const { doctor: d, index } = Astro.props;
 const city = d.city.charAt(0).toUpperCase() + d.city.slice(1);
 const tel = d.phone ? `tel:${d.phone.replace(/\s/g, '')}` : '#';
+const waDigits = d.phone ? d.phone.replace(/[^\d]/g, '') : '';
+const waHref = waDigits ? `https://wa.me/${waDigits}` : '#';
 ---
 
 <article
@@ -56,7 +58,7 @@ const tel = d.phone ? `tel:${d.phone.replace(/\s/g, '')}` : '#';
 	</div>
 	<div class="actions">
 		<a class="round" href={tel} aria-label={`Appeler ${d.name}`}><Icon name="phone" /></a>
-		<a class="round" href="#" aria-label={`WhatsApp ${d.name}`}><Icon name="chat" /></a>
+		<a class="round" href={waHref} target={waDigits ? '_blank' : undefined} rel={waDigits ? 'noopener noreferrer' : undefined} aria-label={`WhatsApp ${d.name}`}><Icon name="chat" /></a>
 		<a class="btn" href={tel}>Prendre rendez-vous</a>
 	</div>
 </article>

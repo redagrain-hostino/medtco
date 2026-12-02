@@ -10,7 +10,7 @@ Site vitrine et annuaire médical **MEDTCO (Medical Trading Company)** construit
 │   ├── BRAND.md             # Palette de couleurs, typographies et tokens CSS
 │   └── PAGES.md             # Liste des routes et description des pages
 ├── public/
-│   ├── images/              # Visuels produits, logo et médecins
+│   ├── images/              # Visuels produits, logo, pictogramme (mark-white.png) et médecins
 │   └── robots.txt           # Blocage d'indexation (site en préproduction)
 ├── src/
 │   ├── components/
@@ -19,11 +19,11 @@ Site vitrine et annuaire médical **MEDTCO (Medical Trading Company)** construit
 │   │   ├── city/            # Annuaire filtrable, fiche médecin, carte Leaflet/OSM, FAQ ville
 │   │   ├── events/          # Événements à venir et passés
 │   │   ├── home/            # Sections de la page d'accueil
-│   │   ├── layout/          # TopBar, Header (desktop + menu mobile), Footer
+│   │   ├── layout/          # TopBar, Header, Footer
 │   │   ├── range/           # Sections gamme IgniteRF (Patient / Médecin)
 │   │   ├── sav/             # Carte contact SAV et demande d'intervention
 │   │   ├── tables/          # Fiches Naggura Nuuna, comparatif, devis
-│   │   └── ui/              # Composants UI réutilisables (Button, Tag, LeadForm, etc.)
+│   │   └── ui/              # Composants UI réutilisables (Button, Tag, Mark, LeadForm, etc.)
 │   ├── data/                # Données typées TypeScript (site, ignite, posts, tables)
 │   ├── layouts/             # BaseLayout.astro
 │   ├── pages/               # Routes Astro (statiques et dynamiques)

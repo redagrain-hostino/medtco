@@ -1,11 +1,13 @@
 ---
 import Icon from '../ui/Icon.astro';
 import Tag from '../ui/Tag.astro';
+import Mark from '../ui/Mark.astro';
 import { contact } from '../../data/site';
 ---
-<aside class="card card--teal" style="padding:32px 36px;min-height:324px;display:flex;flex-direction:column;justify-content:space-between;border-radius:28px">
-  <Tag dark>Ligne SAV</Tag>
-  <div><p style="font:300 2.8rem Jost;margin:0 0 6px">[+212 SAV]</p>
-    <p style="margin:0 0 4px;display:flex;gap:8px;align-items:center;font-size:14px"><Icon name="clock" /> {contact.hours}</p><p style="margin:0;font-size:14px">{contact.email}</p></div>
-  <div><a class="btn btn--white" href="#"><Icon name="chat" /> WhatsApp SAV</a></div>
+<aside class="card card--teal" style="padding:38px;height:406px;display:flex;flex-direction:column;justify-content:space-between;border-radius:30px">
+  <Mark height="56px" top="38px" right="38px" />
+  <div><Tag dark>Ligne SAV</Tag></div>
+  <div style="padding-top:14px"><p style="font:300 2.85rem/1.1 Jost;margin:0 0 10px">{contact.sav}</p>
+    <p style="margin:0 0 8px;display:flex;gap:10px;align-items:center;font-size:15.5px"><Icon name="clock" /> {contact.hours}</p><p style="margin:0;font-size:15.5px">{contact.email}</p></div>
+  <div><a class="btn btn--white" href="#" style="padding:17px 26px;font-size:15.5px"><Icon name="chat" /> WhatsApp SAV</a></div>
 </aside>

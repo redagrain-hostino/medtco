@@ -3,6 +3,7 @@ import Section from '../ui/Section.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Icon from '../ui/Icon.astro';
 import Tag from '../ui/Tag.astro';
+import Mark from '../ui/Mark.astro';
 import { doctors } from '../../data/site';
 const featured = [doctors[4], doctors[0], doctors[6]];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -11,7 +12,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   <SectionHeading tone="teal" eyebrow="Réseau MEDTCO" title="Ils utilisent nos technologies"><a class="link" href="/villes/casablanca">Voir tous les médecins</a></SectionHeading>
   <div class="grid g3">{featured.map((d) => (
     <article class="card net">
-      <div class="top"><div class="avatar">{d.photo ? <img src={d.photo} alt={d.name} /> : <Icon name="user" />}</div><h3>{d.name}</h3><p style="margin:0;font-size:14px;opacity:.95">{d.role}</p></div>
+      <div class="top"><Mark height="42px" top="22px" right="22px" /><div class="avatar">{d.photo ? <img src={d.photo} alt={d.name} /> : <Icon name="user" />}</div><h3>{d.name}</h3><p style="margin:0;font-size:14px;opacity:.95">{d.role}</p></div>
       <div class="body">
         <p style="margin:0;font-size:14px;display:flex;gap:8px;align-items:center"><Icon name="pin" /> {d.district}, {cap(d.city)}{d.phone && <> · {d.phone}</>}</p>
         <div class="tags">{d.techs.map((t) => <Tag>{t}</Tag>)}</div>

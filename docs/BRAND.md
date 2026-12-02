@@ -30,3 +30,8 @@ Identité visuelle utilisée dans [`src/styles/global.css`](../src/styles/global
 
 - **Titres (`h1`, `h2`, `h3`, `h4`)** : `Jost`, sans-serif (graisses `300`, `400`, `500`)
 - **Corps de texte & interface (`body`)** : `Inter`, system-ui, sans-serif (graisses `400`, `500`, `600`)
+
+## Pictogramme MEDTCO
+
+- **Composant** : `src/components/ui/Mark.astro` (classe `.mark`)
+- **Asset** : `public/images/mark-white.png` — utilisé en filigrane décoratif dans les blocs teal (`card--teal`, `banner`, `section--teal`).
