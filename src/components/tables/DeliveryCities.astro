@@ -1,8 +1,17 @@
 ---
 import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
 import { deliveryCities } from '../../data/tables';
 ---
-<Section id="livraison">
-  <div class="section-head"><div><p class="eyebrow eyebrow--teal">Partout au Maroc</p><h2 style="max-width:16ch">Tables de massage et d’examen dans votre ville</h2></div><p>Livraison, installation et SAV assurés par MEDTCO dans tout le Royaume.</p></div>
-  <div class="grid g3" style="gap:16px">{deliveryCities.map((c) => <a class="card" href="#devis" style="text-decoration:none;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-radius:18px"><span><b style="font:400 1.3rem Jost;color:var(--navy)">{c.name}</b><br /><small class="muted">Tables de massage à {c.name}</small></span><span style="font:400 1.9rem Jost;color:#0c2a4a26" aria-hidden="true">{c.ar}</span></a>)}</div>
+<Section soft id="livraison">
+  <div class="section-head" style="align-items:end">
+    <div><p class="eyebrow eyebrow--teal">Partout au Maroc</p><h2 style="margin:0;max-width:17ch;font-size:clamp(2rem,3.6vw,2.9rem)">Tables de massage et d’examen dans votre ville</h2></div>
+    <p style="max-width:36ch;font-size:1.02rem">Livraison, installation et SAV assurés par MEDTCO dans tout le Royaume.</p>
+  </div>
+  <div class="grid g4" style="gap:18px">{deliveryCities.map((c) => (
+    <a class="card" href="#devis" style="position:relative;min-height:160px;padding:26px 28px;border-radius:22px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+      <span aria-hidden="true" style="position:absolute;top:14px;right:22px;font:400 2.1rem/1 Jost;color:#0b80782e">{c.ar}</span>
+      <b style="font:400 1.75rem Jost;color:var(--navy);margin-bottom:6px">{c.name}</b>
+      <span style="display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--teal-d);font-weight:500;font-size:14.5px"><span>Tables de massage à {c.name}</span><Icon name="arrow" /></span>
+    </a>))}</div>
 </Section>

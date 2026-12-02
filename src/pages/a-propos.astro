@@ -4,15 +4,16 @@ import PageHero from '../components/ui/PageHero.astro';
 import StatList from '../components/ui/StatList.astro';
 import Section from '../components/ui/Section.astro';
 import StepsGrid from '../components/ui/StepsGrid.astro';
+import CtaBanner from '../components/ui/CtaBanner.astro';
 import Button from '../components/ui/Button.astro';
 import QuoteBanner from '../components/about/QuoteBanner.astro';
 import Values from '../components/about/Values.astro';
 import Timeline from '../components/about/Timeline.astro';
 ---
 <BaseLayout title="À propos de MEDTCO" description="Depuis 2012, MEDTCO équipe les médecins et reste à leurs côtés.">
-  <PageHero crumbs={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]} eyebrow="À propos de MEDTCO" title="Depuis 2012, nous équipons les médecins — et nous restons à leurs côtés." intro="Fondée en 2012, MEDTCO s’est imposée comme une référence dans la distribution d’équipements médico-esthétiques et d’amincissement, en collaborant avec les plus grands acteurs internationaux du secteur. Aujourd’hui, nous accompagnons aussi les médecins au Maroc.">
+  <PageHero cols="1.3fr 1fr" crumbs={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]} eyebrow="À propos de MEDTCO" title="Depuis 2012, nous équipons les médecins — et nous restons à leurs côtés." intro="Fondée en 2012, MEDTCO s’est imposée comme une référence dans la distribution d’équipements médico-esthétiques et d’amincissement, en collaborant avec les plus grands acteurs internationaux du secteur. Aujourd’hui, nous accompagnons aussi les médecins au Maroc.">
     <StatList items={[{ value: '2012', label: 'année de création' }, { value: '12+ ans', label: 'd’expérience' }, { value: '2 pays', label: 'Tunisie & Maroc' }]} />
-    <div slot="aside" class="card card--teal" style="min-height:440px;display:grid;place-items:center;text-align:center;border-radius:28px;position:relative"><div style="position:absolute;inset:7%;border:1px solid #ffffff33;border-radius:50%"></div><div><svg viewBox="0 0 40 70" width="44" aria-hidden="true" style="margin-bottom:14px"><path d="M10 2c4 14-10 26-3 40 3 6 1 14-2 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M24 6c3 10-4 18-1 26" stroke="#ffffff88" stroke-width="4" fill="none" stroke-linecap="round"/></svg><div style="font:500 2.3rem Jost;letter-spacing:.12em">MEDTCO</div><div style="font-size:10.5px;letter-spacing:.25em;opacity:.9">MEDICAL TRADING COMPANY</div></div></div>
+    <img slot="aside" src="/images/about-hero.png" alt="MEDTCO — Medical Trading Company" style="width:100%;max-width:512px;aspect-ratio:512/558;border-radius:28px;margin-left:auto" />
   </PageHero>
   <Section soft><div class="section-head"><div><p class="eyebrow">Notre approche</p><h2 style="max-width:16ch">Bien plus que la fourniture d’équipements</h2></div><p>Un accompagnement personnalisé et complet pour soutenir le développement de votre activité — et la satisfaction de vos patients.</p></div>
     <StepsGrid items={[{ title: 'Installation', text: 'Mise en service de vos dispositifs dans votre cabinet ou votre clinique.' }, { title: 'Formation spécialisée', text: 'Vos équipes formées pour une utilisation optimale des technologies.' }, { title: 'Service après-vente', text: 'Un SAV constant et réactif pour assurer la pérennité de votre investissement.' }]} />

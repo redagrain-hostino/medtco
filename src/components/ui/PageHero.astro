@@ -1,12 +1,12 @@
 ---
-interface Props { eyebrow?: string; title: string; intro?: string; soft?: boolean; teal?: boolean; crumbs?: { label: string; href?: string }[]; subtitle?: string; asideEnd?: boolean }
-const { eyebrow, title, intro, soft = false, teal = false, crumbs, subtitle, asideEnd = false } = Astro.props;
+interface Props { eyebrow?: string; title: string; intro?: string; soft?: boolean; teal?: boolean; crumbs?: { label: string; href?: string }[]; subtitle?: string; asideEnd?: boolean; cols?: string }
+const { eyebrow, title, intro, soft = false, teal = false, crumbs, subtitle, asideEnd = false, cols } = Astro.props;
 import Breadcrumb from './Breadcrumb.astro';
 const hasAside = Astro.slots.has('aside');
 ---
 <section class={`hero${soft ? ' hero--soft' : ''}`}>
   {crumbs && <Breadcrumb items={crumbs} />}
-  <div class={`container ${hasAside ? 'split' : ''}`}>
+  <div class={`container ${hasAside ? 'split' : ''}`} style={cols ? `grid-template-columns:${cols}` : undefined}>
     <div>
       {Astro.slots.has('before') && <div style="margin-bottom:24px"><slot name="before" /></div>}
       {eyebrow && <p class={`eyebrow${teal ? ' eyebrow--teal' : ''}`}>{eyebrow}</p>}

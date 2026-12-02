@@ -9,9 +9,9 @@ export const products = [
     accessories: 'coussin de têtière confort, pédale de commande 4 moteurs, porte-rouleau, housse.' },
 ];
 export const options = [
-  { kicker: 'Gynécologie', title: 'Set gynécologique', text: 'Jambières réglables montées sur la table, pour les examens gynécologiques.' },
-  { kicker: 'Greffe de cheveux', title: 'Têtière Face+ (NGGA006)', text: 'Têtière ouverte qui garde le visage dégagé.' },
-  { kicker: 'Greffe de cheveux', title: 'Têtière concave (NGGA008)', text: 'Têtière concave pour le maintien de la tête.' },
+  { img: '/images/option-gyneco.png', kicker: 'Gynécologie', title: 'Set gynécologique', text: 'Jambières réglables montées sur la table, pour les examens gynécologiques.' },
+  { img: '/images/option-faceplus.png', kicker: 'Greffe de cheveux', title: 'Têtière Face+ (NGGA006)', text: 'Têtière ouverte qui garde le visage dégagé.' },
+  { img: '/images/option-concave.png', kicker: 'Greffe de cheveux', title: 'Têtière concave (NGGA008)', text: 'Têtière concave pour le maintien de la tête.' },
 ];
 export const compare = [
   ['Usage', 'Spa, massage, institut, hôtel', 'Cabinet médical, gynécologie, greffe de cheveux, esthétique'], ['Moteurs', '3 moteurs · 1 colonne', '4 moteurs'],
