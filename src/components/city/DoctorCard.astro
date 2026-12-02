@@ -15,9 +15,16 @@ const tel = d.phone ? `tel:${d.phone.replace(/\s/g, '')}` : '#';
 
 <article
 	class="card doc"
+	data-index={index}
+	data-name={d.name}
+	data-clinic={d.clinic}
 	data-district={d.district}
+	data-city={city}
 	data-role={d.role}
 	data-techs={d.techs.join(',')}
+	data-phone={d.phone ?? ''}
+	data-lat={d.lat}
+	data-lng={d.lng}
 >
 	<div class="avatar">
 		{d.photo ? <img src={d.photo} alt={d.name} /> : <Icon name="user" />}
@@ -30,6 +37,9 @@ const tel = d.phone ? `tel:${d.phone.replace(/\s/g, '')}` : '#';
 		</p>
 		<p class="meta">
 			<Icon name="pin" /> {d.district}, {city}
+			<button type="button" class="locate-btn" data-locate={index}>
+				Voir sur la carte
+			</button>
 		</p>
 		{d.phone && <p class="meta"><Icon name="phone" /> {d.phone}</p>}
 		<div class="tags" style="margin-top:10px">

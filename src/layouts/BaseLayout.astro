@@ -14,7 +14,7 @@ const {
 	description = 'MEDTCO — distributeur de technologies médico-esthétiques au Maroc.',
 } = Astro.props;
 
-const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const fullTitle = title.includes('MEDTCO') ? title : `${title} | MEDTCO Maroc`;
 ---
 
 <!doctype html>
@@ -25,9 +25,13 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="robots" content="noindex, nofollow" />
 		<meta name="description" content={description} />
-		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-		<title>{title} | MEDTCO Maroc</title>
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="fr_MA" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<title>{fullTitle}</title>
 	</head>
 	<body>
 		<TopBar />

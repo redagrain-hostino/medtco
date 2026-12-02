@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Tag from '../../components/ui/Tag.astro';
+import { cities, doctors } from '../../data/site';
+
+const bg = ['var(--mint)', 'var(--sky)'];
+---
+
+<BaseLayout
+	title="Médecins esthétiques équipés au Maroc"
+	description="Trouvez un chirurgien plasticien, dermatologue ou médecin esthétique équipé des technologies MEDTCO à Casablanca et Marrakech."
+>
+	<PageHero
+		soft
+		crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Villes' }]}
+		eyebrow="Annuaire médical"
+		title="Trouvez un médecin équipé près de chez vous"
+		intro="Consultez la liste des chirurgiens plasticiens, dermatologues et médecins esthétiques partenaires au Maroc et contactez directement leur cabinet."
+	/>
+
+	<Section>
+		<div class="grid g2" style="gap:24px">
+			{
+				cities.map((c, i) => {
+					const count = doctors.filter((d) => d.city === c.slug).length;
+					return (
+						<a
+							href={`/villes/${c.slug}`}
+							class="card"
+							style={`background:${bg[i]};border:0;text-decoration:none;min-height:240px;display:flex;flex-direction:column;justify-content:space-between`}
+						>
+							<div style="display:flex;justify-content:space-between;align-items:flex-start">
+								<Tag dot>
+									<span style="color:var(--teal-d)">{count} médecins partenaires</span>
+								</Tag>
+								<span
+									style="font:400 3.2rem Jost;color:#0b80781f;line-height:1"
+									aria-hidden="true"
+								>
+									{c.arabic}
+								</span>
+							</div>
+							<div>
+								<h2 style="font-size:2.2rem;margin:0 0 6px">{c.name}</h2>
+								<p class="muted" style="font-size:14px;margin-bottom:12px">
+									{c.districts.join(' · ')}
+								</p>
+								<span class="arrow-link arrow-link--blue">Voir les médecins à {c.name} →</span>
+							</div>
+						</a>
+					);
+				})
+			}
+		</div>
+	</Section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+---
+
+<BaseLayout
+	title="Page introuvable (404)"
+	description="La page demandée n’existe pas ou a été déplacée. Retrouvez nos gammes, médecins partenaires et articles."
+>
+	<Section soft>
+		<div style="max-width:620px;margin-inline:auto;text-align:center;padding-block:24px">
+			<Tag>Erreur 404</Tag>
+			<h1 style="margin-top:16px">Page introuvable</h1>
+			<p class="lead" style="margin-inline:auto">
+				L’adresse que vous avez saisie n’existe pas ou a été déplacée. Utilisez les raccourcis
+				ci-dessous pour poursuivre votre visite.
+			</p>
+			<div class="btn-row" style="justify-content:center;margin-top:28px">
+				<Button href="/">Retour à l’accueil</Button>
+				<Button variant="outline" href="/gammes">Voir les gammes</Button>
+				<Button variant="outline" href="/villes">Trouver un médecin</Button>
+				<Button variant="outline" href="/blog">Lire le blog</Button>
+			</div>
+		</div>
+	</Section>
+</BaseLayout>

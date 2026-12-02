@@ -63,12 +63,15 @@ const zones = ['Toutes les zones', 'Visage & cou', 'Corps', 'Peau & texture'];
 					</button>
 				</div>
 			</div>
-			<CityMap count={doctors.length} />
+			<CityMap city={city.name} count={doctors.length} />
 		</div>
 	</div>
 </section>
 
 <script>
+	import L from 'leaflet';
+	import 'leaflet/dist/leaflet.css';
+
 	const zoneTechs: Record<string, string[]> = {
 		'Visage & cou': ['FaceTite', 'AccuTite', 'Morpheus8', 'IgniteRF'],
 		Corps: ['BodyTite', 'QuantumRF', 'Morpheus8', 'IgniteRF'],
@@ -83,8 +86,87 @@ const zones = ['Toutes les zones', 'Visage & cou', 'Corps', 'Peau & texture'];
 	const countEl = document.getElementById('doctors-count');
 	const emptyEl = document.getElementById('doctors-empty');
 	const resetBtn = document.getElementById('reset-filters');
+	const mapEl = document.getElementById('doctors-map');
+	const mapLink = document.getElementById('city-google-map-link') as HTMLAnchorElement | null;
 
 	let activeZone = 'Toutes les zones';
+
+	const map = mapEl
+		? L.map(mapEl, { scrollWheelZoom: false }).setView([31.63, -8.0], 12)
+		: null;
+
+	if (map) {
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			attribution: '&copy; OpenStreetMap contributors',
+			maxZoom: 19,
+		}).addTo(map);
+	}
+
+	const markersLayer = map ? L.layerGroup().addTo(map) : null;
+	const markersByIndex = new Map<string, L.Marker>();
+
+	const escapeHtml = (value: string) =>
+		value
+			.replaceAll('&', '&amp;')
+			.replaceAll('<', '&lt;')
+			.replaceAll('>', '&gt;')
+			.replaceAll('"', '&quot;');
+
+	const syncMap = (district: string) => {
+		if (!map || !markersLayer) return;
+		markersLayer.clearLayers();
+		markersByIndex.clear();
+
+		const bounds: L.LatLngTuple[] = [];
+		cards.forEach((card) => {
+			if (card.hidden) return;
+			const lat = Number(card.dataset.lat);
+			const lng = Number(card.dataset.lng);
+			if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+
+			const idx = card.dataset.index ?? '';
+			const name = card.dataset.name ?? '';
+			const role = card.dataset.role ?? '';
+			const clinic = card.dataset.clinic ?? '';
+			const dist = card.dataset.district ?? '';
+			const cityName = card.dataset.city ?? '';
+			const techs = card.dataset.techs ?? '';
+			const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`;
+
+			const icon = L.divIcon({
+				className: 'map-pin-wrap',
+				html: `<span class="map-pin">${escapeHtml(idx)}</span>`,
+				iconSize: [30, 30],
+				iconAnchor: [15, 15],
+				popupAnchor: [0, -16],
+			});
+
+			const popupHtml = `
+				<div class="map-popup">
+					<strong>${escapeHtml(name)}</strong>
+					<div class="map-popup-sub">${escapeHtml(role)}</div>
+					<div class="map-popup-addr">${escapeHtml(clinic)}<br/>${escapeHtml(dist)}, ${escapeHtml(cityName)}</div>
+					<div class="map-popup-techs">${escapeHtml(techs.replaceAll(',', ' · '))}</div>
+					<a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Itinéraire Google Maps ↗</a>
+				</div>
+			`;
+
+			const marker = L.marker([lat, lng], { icon }).bindPopup(popupHtml);
+			marker.addTo(markersLayer);
+			markersByIndex.set(idx, marker);
+			bounds.push([lat, lng]);
+		});
+
+		if (bounds.length > 0) {
+			map.fitBounds(bounds, { padding: [44, 44], maxZoom: 14 });
+		}
+
+		if (mapLink) {
+			const cityName = countEl?.dataset.city ?? '';
+			const query = district ? `${district}, ${cityName}, Maroc` : `${cityName}, Maroc`;
+			mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+		}
+	};
 
 	const applyFilters = () => {
 		const district = districtSel?.value ?? '';
@@ -115,6 +197,7 @@ const zones = ['Toutes les zones', 'Visage & cou', 'Corps', 'Peau & texture'];
 		if (emptyEl) {
 			emptyEl.hidden = visible > 0;
 		}
+		syncMap(district);
 	};
 
 	const setZone = (zone: string) => {
@@ -136,8 +219,22 @@ const zones = ['Toutes les zones', 'Visage & cou', 'Corps', 'Peau & texture'];
 		setZone('Toutes les zones');
 	});
 
+	document.querySelectorAll<HTMLButtonElement>('[data-locate]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const idx = btn.dataset.locate ?? '';
+			const marker = markersByIndex.get(idx);
+			if (map && marker) {
+				map.setView(marker.getLatLng(), 15, { animate: true });
+				marker.openPopup();
+				mapEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+			}
+		});
+	});
+
 	const initialZone = new URLSearchParams(location.search).get('zone');
 	if (initialZone && zoneTechs[initialZone]) {
 		setZone(initialZone);
+	} else {
+		syncMap('');
 	}
 </script>

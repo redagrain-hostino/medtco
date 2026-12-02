@@ -16,7 +16,7 @@ const { city } = Astro.props;
 const list = doctors.filter((d) => d.city === city.slug);
 ---
 <BaseLayout title={`Chirurgie & médecine esthétique à ${city.name}`} description={city.intro}>
-  <PageHero soft asideEnd crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Villes', href: '/villes/marrakech' }, { label: city.name }]} title={`Chirurgie & médecine esthétique à ${city.name}`} intro={city.intro}>
+  <PageHero soft asideEnd crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Villes', href: '/villes' }, { label: city.name }]} title={`Chirurgie & médecine esthétique à ${city.name}`} intro={city.intro}>
     <CitySwitcher slot="before" current={city.slug} />
     <div slot="aside" style="display:flex;gap:28px;align-items:center;padding-bottom:6px">
       <div><strong style="font:400 2.4rem Jost;color:var(--teal)">{list.length}</strong><br /><span class="muted sm">médecins listés</span></div>

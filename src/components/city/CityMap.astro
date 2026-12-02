@@ -1,12 +1,23 @@
 ---
-const pins = [[330, 120, 4], [250, 205, 2], [315, 245, 1], [235, 275, 3], [300, 340, 5], [140, 150, 6]];
-const { count = 4 } = Astro.props;
+interface Props {
+	city: string;
+	count?: number;
+}
+
+const { city } = Astro.props;
+const query = `${city}, Maroc`;
+const externalUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 ---
-<div class="map" role="img" aria-label="Carte des cabinets (emplacement Google Maps)">
-  <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g stroke="#fff" stroke-width="3" fill="none"><path d="M180 0 L210 520"/><path d="M0 140 L400 80"/><path d="M0 240 L400 300"/><path d="M60 0 L120 520"/><path d="M330 0 L300 520"/></g>
-    <ellipse cx="240" cy="290" rx="90" ry="60" fill="#cfeae6"/>
-    {pins.filter((p) => p[2] <= count).map(([x, y, n]) => (<g><path d={`M${x} ${y} c-10 -12 -14 -20 -14 -28 a14 14 0 0 1 28 0 c0 8 -4 16 -14 28z`} fill="#0b8078"/><text x={x} y={y - 22} text-anchor="middle" fill="#fff" font-size="12" font-family="Inter" font-weight="600">{n}</text></g>))}
-  </svg>
-  <span>[Carte interactive — Google Maps]</span>
+
+<div class="map" aria-label={`Carte interactive des médecins à ${city}`}>
+	<div id="doctors-map" class="map-canvas" data-city={city}></div>
+	<a
+		id="city-google-map-link"
+		class="map-link"
+		href={externalUrl}
+		target="_blank"
+		rel="noopener noreferrer"
+	>
+		Ouvrir dans Google Maps ↗
+	</a>
 </div>

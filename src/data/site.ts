@@ -37,18 +37,18 @@ export const cities: City[] = [
     districts: ['Maârif', 'Anfa', 'Gauthier', 'Racine', 'Californie', 'Bourgogne'] },
 ];
 
-export type Doctor = { name: string; role: string; clinic: string; district: string; city: string; phone?: string; techs: string[]; website?: string; instagram?: string; photo?: string };
+export type Doctor = { name: string; role: string; clinic: string; district: string; city: string; lat: number; lng: number; phone?: string; techs: string[]; website?: string; instagram?: string; photo?: string };
 export const doctors: Doctor[] = [
-  { name: 'Dr Mahrouch El Mehdi', role: 'Chirurgien plasticien', clinic: '58 Terrasse de la Menara, Rue El Jahed', district: 'Hivernage', city: 'marrakech', phone: '+212 5 24 44 81 53', techs: ['IgniteRF'], website: '#', instagram: '#', photo: '/images/dr-mahrouch.png' },
-  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Guéliz', city: 'marrakech', techs: ['FaceTite', 'BodyTite', 'Morpheus8'] },
-  { name: 'Dr [Nom Prénom]', role: 'Médecin esthétique', clinic: '[Cabinet / Clinique]', district: 'Agdal', city: 'marrakech', techs: ['QuantumRF', 'Morpheus8'] },
-  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Palmeraie', city: 'marrakech', techs: ['BodyTite', 'FaceTite'] },
-  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Maârif', city: 'casablanca', techs: ['FaceTite', 'BodyTite', 'Morpheus8'] },
-  { name: 'Dr [Nom Prénom]', role: 'Dermatologue', clinic: '[Cabinet / Clinique]', district: 'Anfa', city: 'casablanca', techs: ['Morpheus8', 'AccuTite'] },
-  { name: 'Dr [Nom Prénom]', role: 'Médecin esthétique', clinic: '[Cabinet / Clinique]', district: 'Gauthier', city: 'casablanca', techs: ['QuantumRF', 'Morpheus8'] },
-  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Racine', city: 'casablanca', techs: ['BodyTite', 'QuantumRF'] },
-  { name: 'Dr [Nom Prénom]', role: 'Dermatologue', clinic: '[Cabinet / Clinique]', district: 'Californie', city: 'casablanca', techs: ['Morpheus8'] },
-  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Bourgogne', city: 'casablanca', techs: ['FaceTite', 'AccuTite'] },
+  { name: 'Dr Mahrouch El Mehdi', role: 'Chirurgien plasticien', clinic: '58 Terrasse de la Menara, Rue El Jahed', district: 'Hivernage', city: 'marrakech', lat: 31.6225, lng: -8.0089, phone: '+212 5 24 44 81 53', techs: ['IgniteRF'], website: '#', instagram: '#', photo: '/images/dr-mahrouch.png' },
+  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Guéliz', city: 'marrakech', lat: 31.6345, lng: -8.0103, techs: ['FaceTite', 'BodyTite', 'Morpheus8'] },
+  { name: 'Dr [Nom Prénom]', role: 'Médecin esthétique', clinic: '[Cabinet / Clinique]', district: 'Agdal', city: 'marrakech', lat: 31.5956, lng: -7.9891, techs: ['QuantumRF', 'Morpheus8'] },
+  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Palmeraie', city: 'marrakech', lat: 31.668, lng: -7.963, techs: ['BodyTite', 'FaceTite'] },
+  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Maârif', city: 'casablanca', lat: 33.5822, lng: -7.6324, techs: ['FaceTite', 'BodyTite', 'Morpheus8'] },
+  { name: 'Dr [Nom Prénom]', role: 'Dermatologue', clinic: '[Cabinet / Clinique]', district: 'Anfa', city: 'casablanca', lat: 33.591, lng: -7.665, techs: ['Morpheus8', 'AccuTite'] },
+  { name: 'Dr [Nom Prénom]', role: 'Médecin esthétique', clinic: '[Cabinet / Clinique]', district: 'Gauthier', city: 'casablanca', lat: 33.5889, lng: -7.6266, techs: ['QuantumRF', 'Morpheus8'] },
+  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Racine', city: 'casablanca', lat: 33.5915, lng: -7.6395, techs: ['BodyTite', 'QuantumRF'] },
+  { name: 'Dr [Nom Prénom]', role: 'Dermatologue', clinic: '[Cabinet / Clinique]', district: 'Californie', city: 'casablanca', lat: 33.5415, lng: -7.624, techs: ['Morpheus8'] },
+  { name: 'Dr [Nom Prénom]', role: 'Chirurgien plasticien', clinic: '[Cabinet / Clinique]', district: 'Bourgogne', city: 'casablanca', lat: 33.5985, lng: -7.6435, techs: ['FaceTite', 'AccuTite'] },
 ];
 
 export const treatmentAreas = [

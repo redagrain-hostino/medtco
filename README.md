@@ -10,12 +10,13 @@ Site vitrine et annuaire médical **MEDTCO (Medical Trading Company)** construit
 │   ├── BRAND.md             # Palette de couleurs, typographies et tokens CSS
 │   └── PAGES.md             # Liste des routes et description des pages
 ├── public/
-│   └── images/              # Visuels produits, logo et médecins
+│   ├── images/              # Visuels produits, logo et médecins
+│   └── robots.txt           # Blocage d'indexation (site en préproduction)
 ├── src/
 │   ├── components/
 │   │   ├── about/           # Sections À propos (Citation, Valeurs, Parcours)
 │   │   ├── blog/            # Cartes et article à la une
-│   │   ├── city/            # Annuaire filtrable, fiche médecin, carte, FAQ ville
+│   │   ├── city/            # Annuaire filtrable, fiche médecin, carte Leaflet/OSM, FAQ ville
 │   │   ├── events/          # Événements à venir et passés
 │   │   ├── home/            # Sections de la page d'accueil
 │   │   ├── layout/          # TopBar, Header (desktop + menu mobile), Footer
@@ -43,6 +44,11 @@ Site vitrine et annuaire médical **MEDTCO (Medical Trading Company)** construit
 | `npm run check` | Vérifie les types TypeScript et les templates Astro (`astro check`) |
 | `npm run build` | Génère le site statique dans `./dist/` |
 | `npm run preview` | Prévisualise le build de production localement |
+
+## Fonctionnalités clés
+
+- **Annuaire & carte interactive** : filtrage des médecins par zone, quartier, spécialité et technologie, synchronisé avec une carte **Leaflet + OpenStreetMap** affichant chaque médecin et un lien d'itinéraire Google Maps.
+- **Non-indexation** : balise `<meta name="robots" content="noindex, nofollow" />` sur toutes les pages et `public/robots.txt` (`Disallow: /`).
 
 ## Documentation interne
 

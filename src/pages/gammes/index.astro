@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Button from '../../components/ui/Button.astro';
+---
+
+<BaseLayout
+	title="Gammes médico-esthétiques : IgniteRF & Naggura"
+	description="Découvrez les équipements médico-esthétiques distribués par MEDTCO au Maroc : plateforme IgniteRF by InMode et tables électriques Naggura Nuuna."
+>
+	<PageHero
+		soft
+		crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Gammes' }]}
+		eyebrow="Nos gammes"
+		title="Des technologies médico-esthétiques de référence au Maroc"
+		intro="MEDTCO sélectionne des équipements reconnus à l’international et accompagne chaque praticien : démonstration, installation, formation clinique et SAV."
+	/>
+
+	<Section>
+		<div class="grid g2" style="gap:28px">
+			<article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+				<div>
+					<div class="imgbox" style="aspect-ratio:16/10;margin-bottom:20px">
+						<img src="/images/ignite-hero.png" alt="Plateforme IgniteRF by InMode" />
+					</div>
+					<Tag>Disponible</Tag>
+					<h2 style="margin-top:12px">IgniteRF <small class="muted">by InMode</small></h2>
+					<p class="muted">
+						Plateforme mini-invasive de contraction des tissus mous par radiofréquence bipolaire :
+						visage, corps et qualité de peau (FaceTite, AccuTite, BodyTite, QuantumRF, Morpheus8).
+					</p>
+				</div>
+				<div class="btn-row">
+					<Button href="/gammes/ignite-rf">Découvrir IgniteRF</Button>
+					<Button variant="outline" href="/gammes/ignite-rf#demo">Demander une démo</Button>
+				</div>
+			</article>
+
+			<article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+				<div>
+					<div class="imgbox imgbox--cream" style="aspect-ratio:16/10;margin-bottom:20px">
+						<img src="/images/table-hero.png" alt="Tables électriques Naggura Nuuna" />
+					</div>
+					<Tag>Nouveau</Tag>
+					<h2 style="margin-top:12px">Tables & fauteuils <small class="muted">Naggura Nuuna</small></h2>
+					<p class="muted">
+						Tables de massage chauffantes pour spas et instituts (Nuuna S3 Pro +) et fauteuils
+						d’examen médicaux conformes MDR (Nuuna B4 Pro), avec livraison et installation au Maroc.
+					</p>
+				</div>
+				<div class="btn-row">
+					<Button href="/gammes/tables-fauteuils">Découvrir les tables</Button>
+					<Button variant="outline" href="/gammes/tables-fauteuils#devis">Demander un devis</Button>
+				</div>
+			</article>
+		</div>
+	</Section>
+</BaseLayout>
