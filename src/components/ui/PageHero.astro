@@ -6,7 +6,7 @@ const hasAside = Astro.slots.has('aside');
 ---
 <section class={`hero${soft ? ' hero--soft' : ''}`}>
   {crumbs && <Breadcrumb items={crumbs} />}
-  <div class={`container ${hasAside ? 'split' : ''}`} style={cols ? `grid-template-columns:${cols}` : undefined}>
+  <div class={`container ${hasAside ? 'split' : ''}`} style={cols ? `--hero-cols:${cols}` : undefined}>
     <div>
       {Astro.slots.has('before') && <div style="margin-bottom:24px"><slot name="before" /></div>}
       {eyebrow && <p class={`eyebrow${teal ? ' eyebrow--teal' : ''}`}>{eyebrow}</p>}
@@ -15,6 +15,6 @@ const hasAside = Astro.slots.has('aside');
       {intro && <p class="lead">{intro}</p>}
       <slot />
     </div>
-    {hasAside && <div style={asideEnd ? 'align-self:end;justify-self:end' : undefined}><slot name="aside" /></div>}
+    {hasAside && <div class={asideEnd ? 'hero-aside--end' : undefined}><slot name="aside" /></div>}
   </div>
 </section>

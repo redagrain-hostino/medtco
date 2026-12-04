@@ -5,16 +5,50 @@ import { indications, zones } from '../../data/ignite';
 <Section>
   <div class="section-head"><div><p class="eyebrow eyebrow--teal">Indications officielles</p><h2 style="max-width:16ch">Indications et zones traitées par IgniteRF</h2></div>
     <p>Selon la documentation du fabricant InMode. Le choix de la technologie et de la zone relève du médecin, après consultation.</p></div>
-  <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:28px;align-items:start">
+  <div class="grid indications-grid">
     <div>
       <p class="eyebrow" style="color:var(--muted)">Indications</p>
       <div class="card" style="padding:0">{indications.map((i, k) => (
-        <div style={`padding:22px 26px;${k ? 'border-top:1px solid var(--line)' : ''}`}><h3 style="font-size:1.2rem;margin:0 0 6px">{i.name} <small style="font:600 10.5px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:8px">{i.badge}</small></h3><p class="muted" style="margin:0;font-size:14px">{i.text}</p></div>))}</div>
+        <div class={`indication-row${k ? ' indication-row--bordered' : ''}`}><h3 style="font-size:1.2rem;margin:0 0 6px">{i.name} <small style="font:600 10.5px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:8px">{i.badge}</small></h3><p class="muted" style="margin:0;font-size:14px">{i.text}</p></div>))}</div>
     </div>
     <div>
       <p class="eyebrow" style="color:var(--muted)">Zones traitées</p>
-      <div class="grid g2" style="gap:14px">{zones.map((z) => <div class="card card--mint" style="padding:18px 20px;border-radius:16px"><h3 style="font-size:1.1rem;margin:0 0 4px">{z.zone}</h3><p style="margin:0;font:500 12.5px Inter;color:var(--teal-d)">{z.techs}</p></div>)}</div>
+      <div class="grid g2 indications-zones">{zones.map((z) => <div class="card card--mint" style="padding:18px 20px;border-radius:16px"><h3 style="font-size:1.1rem;margin:0 0 4px">{z.zone}</h3><p style="margin:0;font:500 12.5px Inter;color:var(--teal-d)">{z.techs}</p></div>)}</div>
     </div>
   </div>
   <p class="muted sm" style="margin-top:22px">Sources : documentation InMode IgniteRF ; Aesthetic Surgery Journal (Hoyos et al. ; Stein et al. ; Hamadani & Vranis). Indications soumises à la réglementation en vigueur au Maroc.</p>
 </Section>
+
+<style>
+  .indications-grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .indication-row {
+    padding: 22px 26px;
+  }
+  .indication-row--bordered {
+    border-top: 1px solid var(--line);
+  }
+  .indications-zones {
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .indications-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .indications-zones {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .indication-row {
+      padding: 18px 20px;
+    }
+    .indications-zones {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

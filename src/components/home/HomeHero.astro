@@ -4,49 +4,36 @@ import Tag from '../ui/Tag.astro';
 import { cities, doctors } from '../../data/site';
 ---
 
-<section class="hero" style="padding:72px 0 88px">
-	<div class="container split" style="grid-template-columns:1.1fr 1fr;align-items:center">
+<section class="hero hero--home">
+	<div class="container split home-hero__grid">
 		<div>
 			<Tag dot>Médecine & chirurgie esthétique au Maroc</Tag>
-			<h1 style="margin-top:22px;max-width:12ch">
+			<h1 class="home-hero__title">
 				Les technologies esthétiques de référence, chez des médecins près de chez vous.
 			</h1>
-			<p class="lead" style="max-width:48ch">
+			<p class="lead home-hero__lead">
 				MEDTCO importe au Maroc des plateformes de dernière génération — à commencer par IgniteRF —
 				et vous oriente vers les médecins qui les utilisent à Casablanca, Marrakech et partout au
 				Royaume.
 			</p>
-			<form
-				id="home-search-form"
-				class="card"
-				action="/villes/marrakech"
-				style="margin:28px 0 22px;padding:14px 18px;border-radius:26px;box-shadow:var(--shadow);max-width:560px"
-			>
-				<div style="display:grid;grid-template-columns:1fr 1fr">
-					<label style="padding:6px 14px 10px 8px;border-right:1px solid var(--line);display:block">
-						<span class="eyebrow" style="color:var(--muted);display:block;margin:0">Ville</span>
-						<select
-							name="ville"
-							style="border:0;font:500 15px Inter;color:var(--navy);background:transparent;width:100%;padding:4px 0"
-						>
+			<form id="home-search-form" class="card home-hero__form" action="/villes/marrakech">
+				<div class="home-hero__fields">
+					<label class="home-hero__field home-hero__field--first">
+						<span class="eyebrow home-hero__field-label">Ville</span>
+						<select name="ville" class="home-hero__select">
 							{cities.map((c) => <option value={c.slug}>{c.name}</option>)}
 						</select>
 					</label>
-					<label style="padding:6px 8px 10px 22px;display:block">
-						<span class="eyebrow" style="color:var(--muted);display:block;margin:0">
-							Zone à traiter
-						</span>
-						<select
-							name="zone"
-							style="border:0;font:500 15px Inter;color:var(--navy);background:transparent;width:100%;padding:4px 0"
-						>
+					<label class="home-hero__field home-hero__field--second">
+						<span class="eyebrow home-hero__field-label">Zone à traiter</span>
+						<select name="zone" class="home-hero__select">
 							<option value="Visage & cou">Visage & cou</option>
 							<option value="Corps">Corps</option>
 							<option value="Peau & texture">Peau & texture</option>
 						</select>
 					</label>
 				</div>
-				<button class="btn" type="submit" style="margin-top:4px;border-radius:16px;padding:14px 26px">
+				<button class="btn home-hero__submit" type="submit">
 					<Icon name="search" /> Voir les médecins
 				</button>
 			</form>
@@ -57,20 +44,14 @@ import { cities, doctors } from '../../data/site';
 				<a class="chip" href="/gammes/ignite-rf">Morpheus8</a>
 			</div>
 		</div>
-		<div style="position:relative">
+		<div class="home-hero__media">
 			<div class="imgbox" style="aspect-ratio:557/684">
 				<img src="/images/ignite-hero.png" alt="Plateforme IgniteRF by InMode" style="object-fit:cover" />
 			</div>
-			<span
-				class="btn"
-				style="position:absolute;top:18px;right:-10px;border-radius:999px;background:linear-gradient(90deg,var(--teal-l),var(--teal-d));box-shadow:var(--shadow);cursor:default"
-			>
+			<span class="btn home-hero__badge">
 				<Icon name="pin" /> {doctors.length} médecins équipés au Maroc
 			</span>
-			<div
-				class="card"
-				style="position:absolute;left:14px;bottom:14px;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow)"
-			>
+			<div class="card home-hero__card">
 				<p class="eyebrow" style="color:var(--muted);margin:0">Gamme phare</p>
 				<strong style="font:400 1.15rem Jost;color:var(--navy)">IgniteRF by InMode</strong><br />
 				<span class="muted sm">Visage, corps et peau · de 0,5 à 60 mm</span>
@@ -78,6 +59,142 @@ import { cities, doctors } from '../../data/site';
 		</div>
 	</div>
 </section>
+
+<style>
+	.home-hero__grid {
+		grid-template-columns: 1.1fr 1fr;
+		align-items: center;
+	}
+	.home-hero__title {
+		margin-top: 22px;
+		max-width: 12ch;
+	}
+	.home-hero__lead {
+		max-width: 48ch;
+	}
+	.home-hero__form {
+		margin: 28px 0 22px;
+		padding: 14px 18px;
+		border-radius: 26px;
+		box-shadow: var(--shadow);
+		max-width: 560px;
+	}
+	.home-hero__fields {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.home-hero__field {
+		display: block;
+	}
+	.home-hero__field--first {
+		padding: 6px 14px 10px 8px;
+		border-right: 1px solid var(--line);
+	}
+	.home-hero__field--second {
+		padding: 6px 8px 10px 22px;
+	}
+	.home-hero__field-label {
+		color: var(--muted);
+		display: block;
+		margin: 0;
+	}
+	.home-hero__select {
+		border: 0;
+		font: 500 15px Inter;
+		color: var(--navy);
+		background: transparent;
+		width: 100%;
+		padding: 4px 0;
+	}
+	.home-hero__submit {
+		margin-top: 4px;
+		border-radius: 16px;
+		padding: 14px 26px;
+	}
+	.home-hero__media {
+		position: relative;
+	}
+	.home-hero__badge {
+		position: absolute;
+		top: 18px;
+		right: -10px;
+		border-radius: 999px;
+		background: linear-gradient(90deg, var(--teal-l), var(--teal-d));
+		box-shadow: var(--shadow);
+		cursor: default;
+	}
+	.home-hero__card {
+		position: absolute;
+		left: 14px;
+		bottom: 14px;
+		padding: 14px 18px;
+		border-radius: 16px;
+		box-shadow: var(--shadow);
+		max-width: calc(100% - 28px);
+	}
+
+	@media (max-width: 900px) {
+		.home-hero__grid {
+			grid-template-columns: 1fr;
+		}
+		.home-hero__title {
+			max-width: 22ch;
+			margin-top: 16px;
+		}
+		.home-hero__form {
+			max-width: 100%;
+		}
+		.home-hero__media {
+			max-width: 520px;
+			width: 100%;
+			margin-inline: auto;
+		}
+		.home-hero__badge {
+			right: 12px;
+			top: 12px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.home-hero__title {
+			max-width: none;
+		}
+		.home-hero__form {
+			margin: 22px 0 18px;
+			padding: 14px;
+			border-radius: 20px;
+		}
+		.home-hero__fields {
+			grid-template-columns: 1fr;
+		}
+		.home-hero__field--first {
+			padding: 4px 4px 12px;
+			border-right: 0;
+			border-bottom: 1px solid var(--line);
+		}
+		.home-hero__field--second {
+			padding: 12px 4px 8px;
+		}
+		.home-hero__submit {
+			width: 100%;
+			margin-top: 8px;
+		}
+		.home-hero__badge {
+			max-width: calc(100% - 24px);
+			padding: 9px 14px;
+			font-size: 12.5px;
+			white-space: normal;
+			text-align: center;
+		}
+		.home-hero__card {
+			left: 12px;
+			right: 12px;
+			bottom: 12px;
+			max-width: none;
+			padding: 12px 14px;
+		}
+	}
+</style>
 
 <script>
 	const form = document.getElementById('home-search-form') as HTMLFormElement | null;

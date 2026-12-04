@@ -11,24 +11,74 @@ const { title, text, cta, placeholder = 'Votre email', withCity = false } = Astr
 ---
 
 <div class="banner">
-	<div style="max-width:380px">
-		<h2 style="font-size:2rem">{title}</h2>
-		<p>{text}</p>
+	<div class="banner__copy">
+		<h2 class="banner__title">{title}</h2>
+		<p class="banner__text">{text}</p>
 	</div>
-	<form class="inline-form" method="post" action="#">
-		<input type="email" name="email" placeholder={placeholder} aria-label={placeholder} required />
-		{
-			withCity && (
-				<select name="ville" aria-label="Ville">
-					<option>Marrakech</option>
-					<option>Casablanca</option>
-				</select>
-			)
-		}
-		<button class="btn btn--ghost" type="submit" style="padding-inline:28px">{cta}</button>
-	</form>
-	<p class="form-status" role="status" aria-live="polite"></p>
+	<div class="banner__form-wrap">
+		<form class="inline-form" method="post" action="#">
+			<input type="email" name="email" placeholder={placeholder} aria-label={placeholder} required />
+			{
+				withCity && (
+					<select name="ville" aria-label="Ville">
+						<option>Marrakech</option>
+						<option>Casablanca</option>
+					</select>
+				)
+			}
+			<button class="btn inline-form__btn" type="submit">{cta}</button>
+		</form>
+		<p class="form-status" role="status" aria-live="polite"></p>
+	</div>
 </div>
+
+<style>
+	.banner__copy {
+		max-width: 400px;
+		position: relative;
+		z-index: 1;
+	}
+	.banner__title {
+		font-size: clamp(1.55rem, 2.8vw, 2rem);
+	}
+	.banner__text {
+		font-size: 15px;
+	}
+	.banner__form-wrap {
+		flex: 1 1 360px;
+		max-width: 520px;
+		position: relative;
+		z-index: 1;
+	}
+	.inline-form__btn {
+		background: var(--navy);
+		border-color: var(--navy);
+		color: #fff;
+		padding: 12px 26px;
+		flex: none;
+	}
+	.inline-form__btn:hover {
+		background: var(--teal-d);
+		border-color: var(--teal-d);
+	}
+	.banner__form-wrap .form-status:empty {
+		display: none;
+	}
+	@media (max-width: 900px) {
+		.banner__copy,
+		.banner__form-wrap {
+			max-width: 100%;
+			flex-basis: 100%;
+		}
+	}
+	@media (max-width: 640px) {
+		.inline-form__btn {
+			width: 100%;
+			border-radius: 14px;
+			padding: 14px 20px;
+		}
+	}
+</style>
 
 <script>
 	document.querySelectorAll<HTMLFormElement>('.inline-form').forEach((form) => {

@@ -1,6 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { mainNav, techMenu } from '../../data/site';
+import { mainNav, techMenu, topLinks, contact } from '../../data/site';
 
 const path = Astro.url.pathname;
 const section = (href: string) => (href.startsWith('/villes') ? '/villes' : href.split('#')[0]);
@@ -41,6 +41,376 @@ const current = (href: string) =>
 				))
 			}
 			<a class="btn" href="/villes/casablanca">Prendre rendez-vous</a>
+			<button
+				type="button"
+				class="nav-toggle"
+				aria-expanded="false"
+				aria-controls="mobile-nav"
+				aria-label="Ouvrir le menu"
+			>
+				<span></span><span></span><span></span>
+			</button>
 		</nav>
 	</div>
 </header>
+
+<div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+<aside
+	id="mobile-nav"
+	class="mobile-sidebar"
+	aria-label="Menu mobile"
+	aria-hidden="true"
+>
+	<div class="mobile-sidebar__head">
+		<a href="/" class="logo" aria-label="MEDTCO Morocco — accueil">
+			<img src="/images/logo.png" alt="MEDTCO Medical Trading Company — Morocco" />
+		</a>
+		<button type="button" class="mobile-sidebar__close" aria-label="Fermer le menu">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M18 6 6 18M6 6l12 12" />
+			</svg>
+		</button>
+	</div>
+
+	<div class="mobile-sidebar__body">
+		<div class="mobile-sidebar__group">
+			<span class="eyebrow mobile-sidebar__label">Technologies</span>
+			{
+				techMenu.map((m) => (
+					<a
+						href={m.href}
+						class="mobile-sidebar__card-link"
+						aria-current={path.startsWith(m.href) ? 'page' : undefined}
+					>
+						<strong>{m.label}</strong>
+						<small>{m.desc}</small>
+					</a>
+				))
+			}
+			<a
+				href="/gammes"
+				class="mobile-sidebar__link"
+				aria-current={path === '/gammes' ? 'page' : undefined}
+			>
+				<span>Toutes les gammes</span>
+				<span aria-hidden="true">→</span>
+			</a>
+		</div>
+
+		<div class="mobile-sidebar__group">
+			<span class="eyebrow mobile-sidebar__label">Navigation</span>
+			{
+				mainNav.map((l) => (
+					<a
+						href={l.href}
+						class="mobile-sidebar__link"
+						aria-current={current(l.href)}
+					>
+						<span>{l.label}</span>
+						<span aria-hidden="true">→</span>
+					</a>
+				))
+			}
+		</div>
+
+		<div class="mobile-sidebar__quick">
+			<span class="eyebrow mobile-sidebar__label">Accès rapide</span>
+			<div class="mobile-sidebar__quick-links">
+				{
+					topLinks.map((l) => (
+						<a href={l.href}>{l.label}</a>
+					))
+				}
+			</div>
+		</div>
+	</div>
+
+	<div class="mobile-sidebar__foot">
+		<a class="btn mobile-sidebar__cta" href="/villes/casablanca">Prendre rendez-vous</a>
+		<div class="mobile-sidebar__contact">
+			<a href={`mailto:${contact.email}`}>{contact.email}</a>
+			<span>SAV : {contact.sav}</span>
+		</div>
+	</div>
+</aside>
+
+<style>
+	.nav-toggle {
+		display: none;
+		width: 42px;
+		height: 42px;
+		border-radius: 12px;
+		border: 1px solid var(--line);
+		background: #fff;
+		color: var(--navy);
+		padding: 0;
+		cursor: pointer;
+		place-items: center;
+		align-content: center;
+		gap: 5px;
+		flex: none;
+		transition: background 0.15s ease, border-color 0.15s ease;
+	}
+	.nav-toggle:hover {
+		background: var(--soft);
+	}
+	.nav-toggle span {
+		display: block;
+		width: 18px;
+		height: 2px;
+		background: currentColor;
+		border-radius: 2px;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+	.mobile-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 1090;
+		background: rgba(12, 42, 74, 0.45);
+		backdrop-filter: blur(3px);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.24s ease, visibility 0.24s ease;
+	}
+	.mobile-backdrop.is-open {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+	.mobile-sidebar {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1100;
+		width: min(360px, 88vw);
+		background: #fff;
+		border-left: 1px solid var(--line);
+		box-shadow: -12px 0 40px rgba(12, 42, 74, 0.16);
+		display: flex;
+		flex-direction: column;
+		transform: translateX(100%);
+		visibility: hidden;
+		transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease;
+	}
+	.mobile-sidebar.is-open {
+		transform: translateX(0);
+		visibility: visible;
+	}
+	.mobile-sidebar__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 16px 20px;
+		border-bottom: 1px solid var(--line);
+		flex: none;
+	}
+	.mobile-sidebar__head .logo img {
+		height: 32px;
+	}
+	.mobile-sidebar__close {
+		width: 38px;
+		height: 38px;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: #fff;
+		color: var(--navy);
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		flex: none;
+	}
+	.mobile-sidebar__close:hover {
+		background: var(--soft);
+	}
+	.mobile-sidebar__close svg {
+		width: 18px;
+		height: 18px;
+		stroke: currentColor;
+		fill: none;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	.mobile-sidebar__body {
+		flex: 1;
+		overflow-y: auto;
+		padding: 20px;
+		display: grid;
+		gap: 22px;
+		align-content: start;
+	}
+	.mobile-sidebar__group {
+		display: grid;
+		gap: 6px;
+	}
+	.mobile-sidebar__label {
+		margin: 0 0 4px;
+		color: var(--muted);
+	}
+	.mobile-sidebar__card-link {
+		display: block;
+		padding: 12px 14px;
+		border-radius: 14px;
+		border: 1px solid var(--line);
+		background: #fff;
+		text-decoration: none;
+		transition: background 0.15s ease, border-color 0.15s ease;
+	}
+	.mobile-sidebar__card-link strong {
+		display: block;
+		font: 500 15px Inter;
+		color: var(--navy);
+	}
+	.mobile-sidebar__card-link small {
+		display: block;
+		margin-top: 2px;
+		font-size: 12.5px;
+		line-height: 1.4;
+		color: var(--muted);
+	}
+	.mobile-sidebar__card-link:hover {
+		background: var(--soft);
+	}
+	.mobile-sidebar__card-link[aria-current='page'] {
+		background: var(--mint);
+		border-color: transparent;
+	}
+	.mobile-sidebar__card-link[aria-current='page'] strong {
+		color: var(--teal-d);
+	}
+	.mobile-sidebar__link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 11px 14px;
+		border-radius: 12px;
+		text-decoration: none;
+		font: 500 15px Inter;
+		color: var(--navy);
+		transition: background 0.15s ease;
+	}
+	.mobile-sidebar__link span:last-child {
+		color: var(--muted);
+		font-size: 14px;
+	}
+	.mobile-sidebar__link:hover {
+		background: var(--soft);
+	}
+	.mobile-sidebar__link[aria-current='page'] {
+		background: var(--mint);
+		color: var(--teal-d);
+	}
+	.mobile-sidebar__link[aria-current='page'] span:last-child {
+		color: var(--teal-d);
+	}
+	.mobile-sidebar__quick {
+		background: var(--soft);
+		border: 1px solid var(--line);
+		border-radius: 16px;
+		padding: 14px 16px;
+	}
+	.mobile-sidebar__quick-links {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px 12px;
+		margin-top: 6px;
+	}
+	.mobile-sidebar__quick-links a {
+		text-decoration: none;
+		font: 500 13.5px Inter;
+		color: var(--navy);
+		padding: 4px 0;
+	}
+	.mobile-sidebar__quick-links a:hover {
+		color: var(--teal-d);
+	}
+	.mobile-sidebar__foot {
+		padding: 16px 20px;
+		border-top: 1px solid var(--line);
+		background: var(--soft);
+		display: grid;
+		gap: 10px;
+		flex: none;
+	}
+	.mobile-sidebar__cta {
+		width: 100%;
+		padding: 13px 20px;
+	}
+	.mobile-sidebar__contact {
+		display: flex;
+		justify-content: space-between;
+		gap: 8px 12px;
+		flex-wrap: wrap;
+		font-size: 12.5px;
+		color: var(--muted);
+	}
+	.mobile-sidebar__contact a {
+		color: var(--navy);
+		text-decoration: none;
+		font-weight: 500;
+	}
+	@media (max-width: 960px) {
+		.mainnav {
+			gap: 10px;
+		}
+		.nav-toggle {
+			display: grid;
+		}
+	}
+	@media (max-width: 520px) {
+		.mainnav .btn {
+			display: none;
+		}
+	}
+	@media (min-width: 961px) {
+		.mobile-backdrop,
+		.mobile-sidebar {
+			display: none !important;
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+	const sidebar = document.getElementById('mobile-nav');
+	const backdrop = document.getElementById('mobile-backdrop');
+	const closeBtn = sidebar?.querySelector<HTMLButtonElement>('.mobile-sidebar__close');
+
+	const setOpen = (open: boolean) => {
+		if (!toggle || !sidebar || !backdrop) return;
+		sidebar.classList.toggle('is-open', open);
+		backdrop.classList.toggle('is-open', open);
+		sidebar.setAttribute('aria-hidden', String(!open));
+		backdrop.setAttribute('aria-hidden', String(!open));
+		toggle.setAttribute('aria-expanded', String(open));
+		toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+		document.body.style.overflow = open ? 'hidden' : '';
+	};
+
+	toggle?.addEventListener('click', () => {
+		const isOpen = sidebar?.classList.contains('is-open') ?? false;
+		setOpen(!isOpen);
+		if (!isOpen) closeBtn?.focus();
+	});
+
+	closeBtn?.addEventListener('click', () => {
+		setOpen(false);
+		toggle?.focus();
+	});
+
+	backdrop?.addEventListener('click', () => setOpen(false));
+
+	sidebar?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', () => setOpen(false));
+	});
+
+	window.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) {
+			setOpen(false);
+			toggle?.focus();
+		}
+	});
+</script>

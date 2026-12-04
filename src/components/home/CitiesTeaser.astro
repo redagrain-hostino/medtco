@@ -20,22 +20,19 @@ const bg = ['var(--mint)', 'var(--sky)'];
 				return (
 					<a
 						href={`/villes/${c.slug}`}
-						class="card"
-						style={`background:${bg[i]};border:0;text-decoration:none;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;position:relative`}
+						class="card city-card"
+						style={`background:${bg[i]};border:0;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;position:relative`}
 					>
-						<div style="display:flex;justify-content:space-between;align-items:flex-start">
+						<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
 							<Tag dot>
 								<span style="color:var(--teal-d)">{count} médecins partenaires</span>
 							</Tag>
-							<span
-								style="font:400 3.2rem Jost;color:#0b80781f;line-height:1"
-								aria-hidden="true"
-							>
+							<span class="city-card__arabic" aria-hidden="true">
 								{c.arabic}
 							</span>
 						</div>
 						<div>
-							<h3 style="font-size:2.2rem;margin:0">{c.name}</h3>
+							<h3 class="city-card__title">{c.name}</h3>
 							<span class="arrow-link arrow-link--blue">Chirurgie esthétique à {c.name} →</span>
 						</div>
 					</a>
@@ -48,3 +45,30 @@ const bg = ['var(--mint)', 'var(--sky)'];
 		{['Rabat', 'Tanger', 'Agadir', 'Fès'].map((v) => <span class="chip chip--muted" style="background:#fff">{v}</span>)}
 	</div>
 </Section>
+
+<style>
+	.city-card {
+		min-height: 240px;
+	}
+	.city-card__arabic {
+		font: 400 3.2rem Jost;
+		color: #0b80781f;
+		line-height: 1;
+	}
+	.city-card__title {
+		font-size: 2.2rem;
+		margin: 0;
+	}
+	@media (max-width: 640px) {
+		.city-card {
+			min-height: 180px;
+			gap: 20px;
+		}
+		.city-card__arabic {
+			font-size: 2.2rem;
+		}
+		.city-card__title {
+			font-size: 1.75rem;
+		}
+	}
+</style>

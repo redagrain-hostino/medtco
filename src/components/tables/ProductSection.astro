@@ -6,14 +6,113 @@ const { product: p, reverse = false, soft = false } = Astro.props;
 const img = p.id === 's3' ? '/images/s3.png' : '/images/b4.png';
 ---
 <Section soft={soft} id={p.id}>
-  <div class="split split--top" style={`grid-template-columns:${reverse ? '1.1fr .9fr' : '.9fr 1.1fr'};gap:56px`}>
-    <div class="imgbox imgbox--cream" style={`aspect-ratio:1/.88;${reverse ? 'order:2' : ''}`}><img src={img} alt={p.name} style="object-fit:contain" /></div>
-    <div style={reverse ? 'order:1' : ''}>
-      <p class="eyebrow eyebrow--teal">{p.kicker}</p><h2 style="font-size:2.6rem">{p.name}</h2><p class="muted">{p.text}</p>
-      <ul class="checklist grid g2" style="gap:10px 24px;margin:22px 0;font-size:14px">{p.features.map((f: string) => <li><Icon name="check" /> {f}</li>)}</ul>
-      <dl class="grid g2" style="gap:0 28px;margin:0 0 20px">{p.specs.map(([k, v]: string[]) => <div style="border-top:1px solid var(--line);padding:12px 0"><dt class="muted sm">{k}</dt><dd style="margin:2px 0 0;font-weight:500;color:var(--navy)">{v}</dd></div>)}</dl>
+  <div class={`split split--top product-split${reverse ? ' product-split--reverse' : ''}`}>
+    <div class="imgbox imgbox--cream product-split__media">
+      <img src={img} alt={p.name} style="object-fit:contain" />
+    </div>
+    <div class="product-split__body">
+      <p class="eyebrow eyebrow--teal">{p.kicker}</p>
+      <h2 class="product-split__title">{p.name}</h2>
+      <p class="muted">{p.text}</p>
+      <ul class="checklist grid g2 product-checklist">
+        {p.features.map((f: string) => (
+          <li><Icon name="check" /> <span>{f}</span></li>
+        ))}
+      </ul>
+      <dl class="grid g2 product-specs">
+        {p.specs.map(([k, v]: string[]) => (
+          <div class="product-specs__item">
+            <dt class="muted sm">{k}</dt>
+            <dd class="product-specs__val">{v}</dd>
+          </div>
+        ))}
+      </dl>
       <p class="muted sm" style="font-size:13px">Accessoires : {p.accessories}</p>
-      <div class="btn-row"><Button href="#devis">Demander un devis</Button><Button variant="outline" href="#">Fiche technique (PDF)</Button></div>
+      <div class="btn-row product-actions">
+        <Button href="#devis">Demander un devis</Button>
+        <Button variant="outline" href="#">Fiche technique (PDF)</Button>
+      </div>
     </div>
   </div>
 </Section>
+
+<style>
+  .product-split {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+  }
+  .product-split--reverse {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .product-split--reverse .product-split__media {
+    order: 2;
+  }
+  .product-split--reverse .product-split__body {
+    order: 1;
+  }
+  .product-split__media {
+    aspect-ratio: 1 / 0.88;
+  }
+  .product-split__title {
+    font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+  }
+  .product-checklist {
+    gap: 10px 24px;
+    margin: 22px 0;
+    font-size: 14px;
+  }
+  .product-specs {
+    gap: 0 28px;
+    margin: 0 0 20px;
+  }
+  .product-specs__item {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .product-specs__val {
+    margin: 2px 0 0;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  @media (max-width: 900px) {
+    .product-split,
+    .product-split--reverse {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .product-split--reverse .product-split__media,
+    .product-split--reverse .product-split__body {
+      order: 0;
+    }
+    .product-split__media {
+      max-width: 540px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .product-checklist,
+    .product-specs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .product-actions {
+    flex-wrap: nowrap;
+  }
+  @media (max-width: 640px) {
+    .product-split,
+    .product-split--reverse {
+      gap: 22px;
+    }
+    .product-checklist,
+    .product-specs {
+      grid-template-columns: 1fr;
+    }
+    .product-actions :global(.btn) {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 11px 12px;
+      font-size: 13px;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>

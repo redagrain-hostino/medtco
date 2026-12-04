@@ -8,7 +8,7 @@ import StatList from '../ui/StatList.astro';
 <Section>
   <SectionHeading tone="teal" eyebrow="Pourquoi MEDTCO" title="Pourquoi choisir MEDTCO ?" intro="Depuis 2012, nous sélectionnons des technologies de marques internationales et nous accompagnons chaque praticien, de l’installation aux premiers patients." />
   <div class="grid g3" style="align-items:stretch">
-    <article class="card card--teal" style="display:flex;flex-direction:column;justify-content:space-between;min-height:330px"><span class="icon icon--glass"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span>
+    <article class="card card--teal why-card--teal"><span class="icon icon--glass"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span>
       <div><h3 style="font-size:1.5rem">Partenaires internationaux</h3><p style="opacity:.95">Distributeur de marques de référence : InMode pour la radiofréquence, Naggura pour les tables et fauteuils de soin.</p>
         <div class="chips"><span class="chip btn--ghost" style="background:transparent;color:#fff;border-color:#ffffff80;letter-spacing:.12em">INMODE</span><span class="chip btn--ghost" style="background:transparent;color:#fff;border-color:#ffffff80;letter-spacing:.12em">NAGGURA</span></div></div></article>
     <FeatureCard icon="sparkle" title="Technologies innovantes" text="Radiofréquence bipolaire, microneedling RF, tables électriques multi-moteurs : des équipements de dernière génération, appuyés par des publications cliniques."><div style="margin-top:20px"><ArrowLink href="/gammes/ignite-rf" tone="blue">Voir IgniteRF</ArrowLink></div></FeatureCard>
@@ -16,3 +16,18 @@ import StatList from '../ui/StatList.astro';
   </div>
   <StatList items={[{ value: '2012', label: 'année de création' }, { value: '12+ ans', label: 'd’expérience terrain' }, { value: '2 pays', label: 'Tunisie & Maroc' }, { value: 'Incluses', label: 'installation & formation' }]} />
 </Section>
+
+<style>
+  .why-card--teal {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 330px;
+  }
+  @media (max-width: 900px) {
+    .why-card--teal {
+      min-height: auto;
+      gap: 20px;
+    }
+  }
+</style>

@@ -3,9 +3,55 @@ import ArrowLink from '../ui/ArrowLink.astro';
 import Tag from '../ui/Tag.astro';
 import Mark from '../ui/Mark.astro';
 ---
-<section style="padding:0 0 88px"><div class="container grid g2" style="gap:24px">
-  <article class="card" style="padding:40px"><p class="eyebrow">Patients</p><h2 style="font-size:1.9rem;max-width:20ch">Vous envisagez un traitement ?</h2>
-    <p class="muted" style="max-width:44ch">Comprenez les technologies, comparez les approches et trouvez un médecin équipé dans votre ville.</p><ArrowLink href="/villes/casablanca">Trouver un médecin</ArrowLink></article>
-  <article class="card card--teal" style="padding:40px"><Mark height="92px" bottom="26px" right="30px" /><Tag dark>Médecins</Tag><h2 style="font-size:1.9rem;max-width:20ch;margin-top:16px">Vous souhaitez équiper votre cabinet ?</h2>
-    <p style="max-width:44ch;opacity:.95">Démonstration, formation, service après-vente — et un profil sur medtco.ma pour gagner en visibilité auprès des patients.</p><ArrowLink href="/gammes/ignite-rf#demo" tone="white">Demander une démo</ArrowLink></article>
-</div></section>
+<section class="audience">
+  <div class="container grid g2" style="gap:24px">
+    <article class="card audience__card">
+      <p class="eyebrow">Patients</p>
+      <h2 class="audience__title">Vous envisagez un traitement ?</h2>
+      <p class="muted" style="max-width:44ch">Comprenez les technologies, comparez les approches et trouvez un médecin équipé dans votre ville.</p>
+      <ArrowLink href="/villes/casablanca">Trouver un médecin</ArrowLink>
+    </article>
+    <article class="card card--teal audience__card">
+      <Mark height="92px" bottom="26px" right="30px" />
+      <div class="audience__content">
+        <Tag dark>Médecins</Tag>
+        <h2 class="audience__title" style="margin-top:16px">Vous souhaitez équiper votre cabinet ?</h2>
+        <p style="max-width:44ch;opacity:.95">Démonstration, formation, service après-vente — et un profil sur medtco.ma pour gagner en visibilité auprès des patients.</p>
+        <ArrowLink href="/gammes/ignite-rf#demo" tone="white">Demander une démo</ArrowLink>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .audience {
+    padding: 0 0 88px;
+  }
+  .audience__card {
+    padding: 40px;
+  }
+  .audience__content {
+    position: relative;
+    z-index: 1;
+  }
+  .audience__title {
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    max-width: 20ch;
+  }
+  @media (max-width: 900px) {
+    .audience {
+      padding: 0 0 64px;
+    }
+    .audience__card {
+      padding: 32px;
+    }
+  }
+  @media (max-width: 640px) {
+    .audience {
+      padding: 0 0 48px;
+    }
+    .audience__card {
+      padding: 24px 22px;
+    }
+  }
+</style>

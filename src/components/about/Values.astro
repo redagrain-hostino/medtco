@@ -7,8 +7,47 @@ const values = [
 ];
 ---
 <Section>
-  <div class="split split--top" style="grid-template-columns:1fr 1.3fr;gap:72px">
+  <div class="split split--top values__split">
     <div><p class="eyebrow">Nos valeurs</p><h2 style="max-width:14ch">L’excellence technique, avec une approche humaine</h2><p class="muted" style="max-width:36ch">Comprendre les besoins spécifiques de chaque client, pour proposer des solutions sur mesure qui dépassent les attentes.</p></div>
-    <dl style="margin:0;border-bottom:1px solid var(--line)">{values.map(([t, d]) => <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:20px;border-top:1px solid var(--line);padding:26px 0"><dt style="font:400 1.3rem Jost;color:var(--navy)">{t}</dt><dd style="margin:0;color:var(--muted)">{d}</dd></div>)}</dl>
+    <dl class="values__list">{values.map(([t, d]) => <div class="values__row"><dt class="values__term">{t}</dt><dd class="values__desc">{d}</dd></div>)}</dl>
   </div>
 </Section>
+
+<style>
+  .values__split {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 72px;
+  }
+  .values__list {
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .values__row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  .values__term {
+    font: 400 1.3rem Jost;
+    color: var(--navy);
+  }
+  .values__desc {
+    margin: 0;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .values__split {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  @media (max-width: 640px) {
+    .values__row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 20px 0;
+    }
+  }
+</style>

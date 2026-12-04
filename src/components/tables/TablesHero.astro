@@ -4,12 +4,39 @@ import Button from '../ui/Button.astro';
 const uses = [['Spas & hôtels', 'Massages, soins corps'], ['Instituts & centres esthétiques', 'Soins visage et corps'], ['Cabinets médicaux', 'Examen, gynécologie, esthétique'], ['Greffe de cheveux', 'Têtières dédiées en option']];
 ---
 <PageHero teal crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Gammes', href: '/gammes' }, { label: 'Tables & fauteuils' }]} eyebrow="Gamme · Naggura Nuuna" title="Tables de massage et tables d’examen médical au Maroc" intro="La gamme Nuuna de Naggura : des tables électriques au design épuré pour les spas, les instituts et les cabinets médicaux. Livraison, installation et service après-vente par MEDTCO.">
-  <div class="btn-row" style="margin:22px 0">
-    <a class="card" href="#s3" style="padding:12px 18px;border-radius:16px;text-decoration:none"><span class="eyebrow" style="color:var(--muted);display:block;margin:0;font-size:10.5px">Table de massage & spa</span><span style="color:var(--navy)">Nuuna S3 Pro +</span></a>
-    <a class="card" href="#b4" style="padding:12px 18px;border-radius:16px;text-decoration:none"><span class="eyebrow" style="color:var(--muted);display:block;margin:0;font-size:10.5px">Table d’examen médical</span><span style="color:var(--navy)">Nuuna B4 Pro</span></a>
+  <div class="btn-row tables-hero__cards" style="margin:22px 0">
+    <a class="card tables-hero__card" href="#s3"><span class="eyebrow" style="color:var(--muted);display:block;margin:0;font-size:10.5px">Table de massage & spa</span><span style="color:var(--navy)">Nuuna S3 Pro +</span></a>
+    <a class="card tables-hero__card" href="#b4"><span class="eyebrow" style="color:var(--muted);display:block;margin:0;font-size:10.5px">Table d’examen médical</span><span style="color:var(--navy)">Nuuna B4 Pro</span></a>
   </div>
-  <div class="btn-row"><Button href="#devis">Demander un devis</Button><Button variant="outline" href="#livraison">Livraison par ville</Button></div>
+  <div class="btn-row tables-hero__btns"><Button href="#devis">Demander un devis</Button><Button variant="outline" href="#livraison">Livraison par ville</Button></div>
   <div slot="aside" style="position:relative"><div class="imgbox imgbox--cream" style="aspect-ratio:580/527"><img src="/images/table-hero.png" alt="Table de massage Nuuna dans un spa" /></div>
     <div class="card" style="position:absolute;left:18px;bottom:18px;padding:14px 20px;border-radius:14px"><span class="eyebrow" style="color:var(--muted);display:block;margin:0;font-size:10.5px">Garantie</span><span style="color:var(--navy);font-weight:500">10 ans sur la structure</span></div></div>
 </PageHero>
 <section style="padding:0 0 88px"><div class="container grid g4">{uses.map(([t, s]) => <article class="card card--mint" style="padding:22px 24px;border-radius:18px"><h3 style="font-size:1.1rem;margin-bottom:4px">{t}</h3><p class="muted" style="margin:0;font-size:13.5px">{s}</p></article>)}</div></section>
+
+<style>
+  .tables-hero__cards,
+  .tables-hero__btns {
+    flex-wrap: nowrap;
+  }
+  .tables-hero__card {
+    padding: 12px 18px;
+    border-radius: 16px;
+    text-decoration: none;
+    min-width: 0;
+  }
+  @media (max-width: 640px) {
+    .tables-hero__card {
+      flex: 1 1 0;
+      padding: 10px 12px;
+    }
+    .tables-hero__btns :global(.btn) {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 11px 12px;
+      font-size: 13px;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>

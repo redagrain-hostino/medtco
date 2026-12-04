@@ -6,6 +6,6 @@ const { city } = Astro.props;
 <Section soft>
   <div class="section-head"><h2 style="max-width:16ch">Traitements proposés par nos médecins à {city}</h2><a class="link" href="/gammes/ignite-rf">La gamme IgniteRF</a></div>
   <div class="grid g4">{cityTreatments.map((t) => (
-    <article class="card" style="padding:0;overflow:hidden"><div class="imgbox" style="border-radius:0;height:150px"><img src={t.img} alt="" style="object-fit:contain" /></div>
+    <article class="card" style="padding:0;overflow:hidden"><div class="imgbox" style="border-radius:0;height:150px"><img src={t.img} alt="" /></div>
       <div style="padding:22px"><p class="eyebrow">{t.kicker}</p><h3 style="font-size:1.2rem">{t.title}</h3><p class="muted" style="font-size:14px">{t.text}</p></div></article>))}</div>
 </Section>

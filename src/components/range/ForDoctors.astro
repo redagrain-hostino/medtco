@@ -10,8 +10,8 @@ import { doctorBenefits, handpieces } from '../../data/ignite';
   </Section>
   <Section soft>
     <h2 style="margin-bottom:28px">Caractéristiques des pièces à main</h2>
-    <div class="tblwrap"><table class="tbl"><thead><tr>{handpieces.head.map((h) => <th>{h}</th>)}</tr></thead>
-      <tbody>{handpieces.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody></table></div>
+    <div class="tblwrap tblwrap--cards"><table class="tbl"><thead><tr>{handpieces.head.map((h) => <th>{h}</th>)}</tr></thead>
+      <tbody>{handpieces.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td data-label={handpieces.head[i]}>{c}</td>)}</tr>)}</tbody></table></div>
     <p class="muted sm" style="margin-top:14px">Source : documentation constructeur InMode. Fiche technique complète sur demande.</p>
   </Section>
 </div>

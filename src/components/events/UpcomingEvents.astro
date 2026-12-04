@@ -10,9 +10,47 @@ const events = [
 ---
 <Section><h2 style="font-size:1.8rem;margin-bottom:28px">À venir au Maroc</h2>
   <div class="grid g2" style="gap:24px">{events.map((e) => (
-    <article class="card" style="display:grid;grid-template-columns:auto 1fr;gap:24px;padding:24px">
-      <div class="card card--teal" style="width:82px;height:90px;padding:0;border-radius:18px;display:grid;place-items:center;text-align:center;font:500 1.1rem/1.2 Inter">[JJ]<br /><span style="font-size:.8rem">[MOIS]</span></div>
+    <article class="card event-card">
+      <div class="card card--teal event-card__date">[JJ]<br /><span style="font-size:.8rem">[MOIS]</span></div>
       <div><Tag>{e.type}</Tag><h3 style="font-size:1.5rem;margin:12px 0 8px">{e.title}</h3><p class="muted" style="margin:0 0 10px;font-size:13.5px;display:flex;gap:8px;align-items:center"><Icon name="pin" /> {e.where}</p><p class="muted" style="font-size:14px">{e.text}</p>
         <div class="btn-row"><Button href="#invitations">S’inscrire</Button><Button variant="outline" href="#">Programme</Button></div></div>
     </article>))}</div>
 </Section>
+
+<style>
+  .event-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  .event-card__date {
+    width: 82px;
+    height: 90px;
+    padding: 0;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font: 500 1.1rem/1.2 Inter;
+  }
+  @media (max-width: 640px) {
+    .event-card {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 22px;
+    }
+    .event-card__date {
+      width: auto;
+      height: auto;
+      padding: 10px 16px;
+      display: inline-flex;
+      gap: 6px;
+      justify-self: start;
+      border-radius: 12px;
+    }
+    .event-card__date br {
+      display: none;
+    }
+  }
+</style>

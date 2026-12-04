@@ -14,9 +14,9 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     <article class="card net">
       <div class="top"><Mark height="42px" top="22px" right="22px" /><div class="avatar">{d.photo ? <img src={d.photo} alt={d.name} /> : <Icon name="user" />}</div><h3>{d.name}</h3><p style="margin:0;font-size:14px;opacity:.95">{d.role}</p></div>
       <div class="body">
-        <p style="margin:0;font-size:14px;display:flex;gap:8px;align-items:center"><Icon name="pin" /> {d.district}, {cap(d.city)}{d.phone && <> · {d.phone}</>}</p>
+        <p style="margin:0;font-size:14px;display:flex;gap:8px;align-items:flex-start"><span style="margin-top:3px;display:inline-flex"><Icon name="pin" /></span><span>{d.district}, {cap(d.city)}{d.phone && <> · {d.phone}</>}</span></p>
         <div class="tags">{d.techs.map((t) => <Tag>{t}</Tag>)}</div>
-        <div class="btn-row" style="flex-wrap:nowrap"><a class="btn" style="flex:1" href="#">Prendre rendez-vous</a><a class="round" href="#" aria-label="Contacter"><Icon name={d.instagram ? 'instagram' : 'chat'} /></a></div>
+        <div class="btn-row" style="flex-wrap:nowrap"><a class="btn" style="flex:1;min-width:0" href="#">Prendre rendez-vous</a><a class="round" style="flex:none" href="#" aria-label="Contacter"><Icon name={d.instagram ? 'instagram' : 'chat'} /></a></div>
       </div>
     </article>))}</div>
 </Section>
