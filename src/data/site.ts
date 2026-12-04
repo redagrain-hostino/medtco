@@ -4,7 +4,7 @@ export const topLinks = [
   { label: 'SAV', href: '/sav' },
   { label: 'Demander une démo', href: '/gammes/ignite-rf#demo' },
 ];
-export const contact = { sav: '[+212 …]', email: 'info@medtco.com', phone: '[+212 Téléphone Maroc]', address: '[Adresse Maroc]', hours: 'Lun – Ven : 8h – 18h', hq: 'Lac 2, 1053 Tunis, Tunisie' };
+export const contact = { sav: '[+212 …]', email: 'info@medtco.com', phone: '[+212 Téléphone Maroc]', address: '[Adresse Maroc]', hours: 'Lun – Ven : 8h – 18h', hq: 'Lac 2, 1053 Tunis, Tunisie', facebook: 'https://www.facebook.com/MedtcoHealthcare', instagram: 'https://www.instagram.com/medtcohealthcare' };
 export const mainNav = [
   { label: 'Trouver un médecin', href: '/villes/casablanca' },
   { label: 'Blog', href: '/blog' },
